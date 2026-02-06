@@ -1,0 +1,100 @@
+# CSS-Builder Requirements
+
+> v1 Full Clone Requirements
+
+---
+
+## v1 Requirements
+
+### Inspector (INS)
+
+- [ ] **INS-01**: Hover highlight với overlay + tooltip (element tag, class, dimensions)
+- [ ] **INS-02**: Click element để xem full CSS properties
+- [ ] **INS-03**: Properties panel với sections: Layout, Typography, Background, Border, Effects
+- [ ] **INS-04**: Box model visualization (padding, margin)
+- [ ] **INS-05**: Copy individual CSS property values
+- [ ] **INS-06**: CSS Variables detection và display
+- [ ] **INS-07**: ESC key để exit inspect mode
+
+### Colors (COL)
+
+- [ ] **COL-01**: Page-wide color extraction từ all elements
+- [ ] **COL-02**: Group colors by usage type (typography, background, border)
+- [ ] **COL-03**: Display color swatches với hex value
+- [ ] **COL-04**: Click to copy (hex, rgb, hsl formats)
+- [ ] **COL-05**: Color count và sort by frequency
+- [ ] **COL-06**: Semantic color grouping
+
+### Typography (TYP)
+
+- [ ] **TYP-01**: Extract all fonts used on page
+- [ ] **TYP-02**: Group by font-family, size, weight combination
+- [ ] **TYP-03**: Show usage count per style
+- [ ] **TYP-04**: Sample text preview
+- [ ] **TYP-05**: Locate typography instances on page
+
+### Assets (AST)
+
+- [ ] **AST-01**: Extract all `<img>` elements
+- [ ] **AST-02**: Extract inline SVGs
+- [ ] **AST-03**: Extract background images
+- [ ] **AST-04**: Display thumbnails in grid
+- [ ] **AST-05**: Click to download individual asset
+- [ ] **AST-06**: Show dimensions for each asset
+
+### Accessibility (ACC)
+
+- [ ] **ACC-01**: Contrast ratio calculator
+- [ ] **ACC-02**: WCAG AA/AAA compliance check
+- [ ] **ACC-03**: Suggest accessible color alternatives
+
+### UI/UX (UI)
+
+- [ ] **UI-01**: Popup với tabs: Overview, Colors, Typography, Assets
+- [ ] **UI-02**: Overview stats (color count, font count, asset count)
+- [ ] **UI-03**: Sidebar mode for persistent inspection
+- [ ] **UI-04**: Dark/Light theme toggle
+- [ ] **UI-05**: Settings panel (color format preference, units)
+
+### Technical (TECH)
+
+- [ ] **TECH-01**: Chrome Manifest V3 setup
+- [ ] **TECH-02**: Content script injection
+- [ ] **TECH-03**: Message passing (popup ↔ background ↔ content)
+- [ ] **TECH-04**: Chrome storage for preferences
+
+---
+
+## v2 (Deferred)
+
+- Payment/subscription integration
+- Cloud sync across devices
+- Figma plugin integration
+- Firefox/Safari support
+- Export to design tools
+
+---
+
+## Out of Scope
+
+- Mobile browser support — Desktop Chrome only
+- Real-time collaboration — Solo tool
+- Code generation — Inspect only, not build
+
+---
+
+## Traceability
+
+| REQ | Phase | Status |
+|-----|-------|--------|
+| TECH-01, TECH-02, TECH-03, TECH-04 | Phase 1 | — |
+| INS-01, INS-02, INS-07 | Phase 2 | — |
+| INS-03, INS-04, INS-05, INS-06 | Phase 3 | — |
+| COL-01, COL-02, COL-03, COL-04, COL-05, COL-06 | Phase 4 | — |
+| TYP-01, TYP-02, TYP-03, TYP-04, TYP-05 | Phase 5 | — |
+| AST-01, AST-02, AST-03, AST-04, AST-05, AST-06 | Phase 6 | — |
+| ACC-01, ACC-02, ACC-03 | Phase 7 | — |
+| UI-01, UI-02, UI-03, UI-04, UI-05 | Phase 8 | — |
+
+---
+*Last updated: 2026-02-07*

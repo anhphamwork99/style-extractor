@@ -1,0 +1,183 @@
+# CSS-Builder Roadmap
+
+> Milestone v1.0 — Full Clone
+
+---
+
+## Milestone: v1.0 (Full Clone)
+
+**Goal**: Clone 100% CSS Peeper features với React + TypeScript
+
+**Requirements Coverage**: 30/30 (100%)
+
+---
+
+## Phase 1: Project Setup & Extension Foundation
+
+**Goal**: Working Chrome extension skeleton với build tooling
+
+**Requirements**: TECH-01, TECH-02, TECH-03, TECH-04
+
+**Success Criteria**:
+- [ ] Extension loads in Chrome (chrome://extensions)
+- [ ] Popup opens when clicking extension icon
+- [ ] Content script injects into pages
+- [ ] Message passing works between popup ↔ background ↔ content
+- [ ] Chrome storage read/write works
+
+**Approach**: Vite + CRXJS + React + TypeScript boilerplate
+
+---
+
+## Phase 2: Element Highlighting
+
+**Goal**: Hover over elements to see highlight overlay
+
+**Requirements**: INS-01, INS-02, INS-07
+
+**Success Criteria**:
+- [ ] Toggle inspect mode from popup
+- [ ] Hovering shows blue overlay on element
+- [ ] Tooltip shows: tag name, class, dimensions
+- [ ] Clicking element sends data to popup
+- [ ] ESC exits inspect mode
+- [ ] Cursor changes to crosshair in inspect mode
+
+**Approach**: Content script với fixed overlay div, getBoundingClientRect()
+
+---
+
+## Phase 3: CSS Properties Panel
+
+**Goal**: Full properties panel khi element selected
+
+**Requirements**: INS-03, INS-04, INS-05, INS-06
+
+**Success Criteria**:
+- [ ] Properties panel shows in popup after element click
+- [ ] Layout section: width, height, display, position
+- [ ] Box model: padding, margin (visual diagram)
+- [ ] Typography section: font, size, weight, color
+- [ ] Background section: color, image, gradient
+- [ ] Border section: radius, width, color
+- [ ] Effects section: shadow, opacity, transform
+- [ ] Click any value to copy
+- [ ] CSS Variables detected và shown
+
+**Approach**: getComputedStyle() extraction, organized React components
+
+---
+
+## Phase 4: Color Palette
+
+**Goal**: Extract và display all colors from page
+
+**Requirements**: COL-01, COL-02, COL-03, COL-04, COL-05, COL-06
+
+**Success Criteria**:
+- [ ] Colors tab shows all unique colors
+- [ ] Colors grouped: Typography, Background, Border
+- [ ] Color swatches with hex display
+- [ ] Click swatch → copy hex
+- [ ] Long press/right click → choose format (rgb, hsl)
+- [ ] Sorted by frequency (most used first)
+- [ ] Semantic grouping (similar colors together)
+
+**Approach**: Scan all elements, extract color properties, deduplicate
+
+---
+
+## Phase 5: Typography Discovery
+
+**Goal**: Extract và display all typography styles
+
+**Requirements**: TYP-01, TYP-02, TYP-03, TYP-04, TYP-05
+
+**Success Criteria**:
+- [ ] Typography tab lists all font styles
+- [ ] Grouped by font-family
+- [ ] Shows: font, size, weight, line-height
+- [ ] Usage count per style
+- [ ] Sample text preview
+- [ ] Click to locate instances on page (scroll + highlight)
+
+**Approach**: Query text elements, extract font properties, group by unique combinations
+
+---
+
+## Phase 6: Asset Extraction
+
+**Goal**: Extract và download page assets
+
+**Requirements**: AST-01, AST-02, AST-03, AST-04, AST-05, AST-06
+
+**Success Criteria**:
+- [ ] Assets tab shows grid of thumbnails
+- [ ] Images from `<img>` elements
+- [ ] Inline SVGs extracted
+- [ ] Background images detected
+- [ ] Click thumbnail → download
+- [ ] Dimensions shown for each
+- [ ] Filter by type (image, svg, background)
+
+**Approach**: Query selectors, extract src/content, blob download
+
+---
+
+## Phase 7: Accessibility Tools
+
+**Goal**: Contrast checker và WCAG compliance
+
+**Requirements**: ACC-01, ACC-02, ACC-03
+
+**Success Criteria**:
+- [ ] Pick two colors → show contrast ratio
+- [ ] Display AA/AAA pass/fail badges
+- [ ] Suggest accessible alternatives if fails
+- [ ] Integrate with element inspector (show contrast for text/background)
+
+**Approach**: WCAG luminance formula, color suggestions via hue shift
+
+---
+
+## Phase 8: UI Polish & Advanced Features
+
+**Goal**: Complete UI và advanced features
+
+**Requirements**: UI-01, UI-02, UI-03, UI-04, UI-05
+
+**Success Criteria**:
+- [ ] Tab navigation smooth và styled
+- [ ] Overview shows stats at a glance
+- [ ] Sidebar mode: side panel API hoặc inpage sidebar
+- [ ] Dark/Light theme with toggle
+- [ ] Settings: color format, units, preferences saved
+
+**Approach**: Final styling pass, theme system, Chrome side panel API
+
+---
+
+## Summary
+
+| Phase | Description | Requirements | Est. Plans |
+|-------|-------------|--------------|------------|
+| 1 | Project Setup | TECH-01..04 | 3-4 |
+| 2 | Element Highlighting | INS-01, 02, 07 | 2-3 |
+| 3 | CSS Properties Panel | INS-03..06 | 4-5 |
+| 4 | Color Palette | COL-01..06 | 3-4 |
+| 5 | Typography Discovery | TYP-01..05 | 3-4 |
+| 6 | Asset Extraction | AST-01..06 | 3-4 |
+| 7 | Accessibility Tools | ACC-01..03 | 2-3 |
+| 8 | UI Polish & Advanced | UI-01..05 | 3-4 |
+
+**Total**: 8 phases, ~25-30 plans
+
+---
+
+## Reference
+
+- Teardown: `playground/css-peeper-teardown/TEARDOWN.md`
+- Implementation Spec: `playground/css-peeper-teardown/IMPLEMENTATION-SPEC.md`
+
+---
+*Last updated: 2026-02-07*
