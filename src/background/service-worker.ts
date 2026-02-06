@@ -1,17 +1,13 @@
 import type { ExtensionMessage } from '../shared/types'
 
-// Track inspect mode state per tab
-const inspectState = new Map<number, boolean>()
-
 // Listen for messages from popup
-chrome.runtime.onMessage.addListener((message: ExtensionMessage, sender, sendResponse) => {
-    handleMessage(message, sender).then(sendResponse)
+chrome.runtime.onMessage.addListener((message: ExtensionMessage, _sender, sendResponse) => {
+    handleMessage(message).then(sendResponse)
     return true // Keep channel open for async response
 })
 
 async function handleMessage(
-    message: ExtensionMessage,
-    sender: chrome.runtime.MessageSender
+    message: ExtensionMessage
 ) {
     const { action, data } = message
 
