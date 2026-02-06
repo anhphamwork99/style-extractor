@@ -1,7 +1,42 @@
 /* CSS Builder Overlay Styles */
-/* Styles for element highlighting and inspection overlay */
+/* These are injected into all pages */
 
-.css-builder-highlight {
-    outline: 2px solid #4a90d9 !important;
-    outline-offset: -2px;
+#css-builder-overlay {
+    position: fixed;
+    pointer-events: none;
+    z-index: 2147483647;
+    border: 2px solid #0066ff;
+    background: rgba(0, 102, 255, 0.08);
+    box-shadow: 0 0 0 1px rgba(0, 102, 255, 0.3);
+    transition: all 0.08s ease-out;
+    opacity: 0;
+}
+
+#css-builder-tooltip {
+    position: fixed;
+    z-index: 2147483647;
+    background: #1a1a2e;
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.1s ease;
+}
+
+#css-builder-tooltip .tooltip-tag {
+    color: #ff6b6b;
+    font-weight: 500;
+}
+
+#css-builder-tooltip .tooltip-class {
+    color: #74b9ff;
+}
+
+#css-builder-tooltip .tooltip-dims {
+    color: #a0a0a0;
+    margin-left: 8px;
 }
