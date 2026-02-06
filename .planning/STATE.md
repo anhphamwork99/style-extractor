@@ -55,12 +55,12 @@
 - Created `popup.css` dark theme styles
 - 4 commits: feat(01-02) for each component
 
-### 2026-02-07 — Plan 03: Background Worker
+### 2026-02-07 — Plan 03: Background Service Worker
 
-- Created `src/shared/types.ts` with message types
-- Created `src/shared/messaging.ts` utility functions
-- Created `src/background/service-worker.ts`
-- Message relay between popup and content scripts
+- Created `src/shared/types.ts` - TypeScript types for extension messaging
+- Created `src/shared/messaging.ts` - Reusable messaging utilities
+- Updated `src/background/service-worker.ts` - Full message routing
+- Fixed TypeScript lint warnings in content.ts and Popup.tsx
 - 3 commits: feat(01-03) for each component
 
 ### 2026-02-07 — Plan 04: Content Script Foundation
