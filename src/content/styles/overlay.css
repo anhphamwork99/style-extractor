@@ -1,0 +1,7 @@
+/* CSS Builder Overlay Styles */
+/* Styles for element highlighting and inspection overlay */
+
+.css-builder-highlight {
+    outline: 2px solid #4a90d9 !important;
+    outline-offset: -2px;
+}
