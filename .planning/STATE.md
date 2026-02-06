@@ -37,6 +37,15 @@
 - Defined 30 requirements across 7 categories
 - Created 8-phase roadmap
 
+### 2026-02-07 — Plan 01: Vite + CRXJS Init
+
+- Initialized npm project with React 19 + TypeScript
+- Configured Vite with @crxjs/vite-plugin for Chrome extension HMR
+- Created tsconfig.json with strict TypeScript settings
+- Created TypeScript manifest for MV3 extension
+- Added stub files for background, content scripts
+- 6 commits: chore/feat(01-01) for each component
+
 ### 2026-02-07 — Plan 02: Popup UI Shell
 
 - Created `src/popup/` directory structure
