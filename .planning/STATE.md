@@ -8,7 +8,7 @@
 
 **Milestone**: v1.0 (Full Clone)
 **Phase**: 1 - Project Setup & Extension Foundation
-**Status**: Executing (Plan 02/05 complete)
+**Status**: Executing (Plan 04/05 complete)
 
 ---
 
@@ -55,7 +55,23 @@
 - Created `popup.css` dark theme styles
 - 4 commits: feat(01-02) for each component
 
-**Next Action**: Continue with Plan 03 (Background Worker)
+### 2026-02-07 — Plan 03: Background Worker
+
+- Created `src/shared/types.ts` with message types
+- Created `src/shared/messaging.ts` utility functions
+- Created `src/background/service-worker.ts`
+- Message relay between popup and content scripts
+- 3 commits: feat(01-03) for each component
+
+### 2026-02-07 — Plan 04: Content Script Foundation
+
+- Updated `src/content/styles/overlay.css` with full styling
+- Created `src/content/content.ts` with class-based architecture
+- Message handling for TOGGLE_INSPECT, GET_PAGE_DATA
+- Placeholders for Phase 4-6 extraction
+- 2 commits: feat(01-04)
+
+**Next Action**: Continue with Plan 05 (Final setup/verification)
 
 ---
 
