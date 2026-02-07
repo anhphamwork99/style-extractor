@@ -3,6 +3,7 @@ import { sendToContentScript } from '../shared/messaging'
 import type { PageData, InspectedElement, ExtensionMessage } from '../shared/types'
 import { PropertiesPanel } from './components/PropertiesPanel'
 import { ColorPalette } from './components/ColorPalette'
+import { TypographyPanel } from './components/TypographyPanel'
 
 type TabType = 'overview' | 'colors' | 'typography' | 'assets'
 
@@ -149,11 +150,7 @@ export function Popup() {
 
                 {activeTab === 'colors' && <ColorPalette />}
 
-                {activeTab === 'typography' && (
-                    <div className="panel">
-                        <p className="placeholder">Typography will appear here</p>
-                    </div>
-                )}
+                {activeTab === 'typography' && <TypographyPanel />}
 
                 {activeTab === 'assets' && (
                     <div className="panel">
