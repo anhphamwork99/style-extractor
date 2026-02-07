@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { sendToContentScript } from '../shared/messaging'
 import type { PageData, InspectedElement, ExtensionMessage } from '../shared/types'
 import { PropertiesPanel } from './components/PropertiesPanel'
+import { ColorPalette } from './components/ColorPalette'
 
 type TabType = 'overview' | 'colors' | 'typography' | 'assets'
 
@@ -146,11 +147,7 @@ export function Popup() {
                     </div>
                 )}
 
-                {activeTab === 'colors' && (
-                    <div className="panel">
-                        <p className="placeholder">Colors will appear here</p>
-                    </div>
-                )}
+                {activeTab === 'colors' && <ColorPalette />}
 
                 {activeTab === 'typography' && (
                     <div className="panel">
