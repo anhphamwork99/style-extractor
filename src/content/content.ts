@@ -1,11 +1,13 @@
-import type { CSSVariable, ExtensionMessage, InspectedElement, PageData } from '../shared/types'
+import type { CSSVariable, ExtensionMessage, InspectedElement, PageData, LocateTypographyRequest } from '../shared/types'
 import { Highlighter } from './highlighter'
 import { ColorExtractor } from './color-extractor'
+import { TypographyExtractor } from './typography-extractor'
 
 class CSSBuilderContent {
     private isActive = false
     private highlighter: Highlighter
     private colorExtractor: ColorExtractor
+    private typographyExtractor: TypographyExtractor
 
     // Bound event handlers (for proper removeEventListener)
     private boundMouseOver: (e: MouseEvent) => void
@@ -16,6 +18,7 @@ class CSSBuilderContent {
     constructor() {
         this.highlighter = new Highlighter()
         this.colorExtractor = new ColorExtractor()
+        this.typographyExtractor = new TypographyExtractor()
 
         // Bind event handlers
         this.boundMouseOver = this.onMouseOver.bind(this)
@@ -50,7 +53,13 @@ class CSSBuilderContent {
                 return { success: true, data: this.colorExtractor.extract() }
 
             case 'EXTRACT_TYPOGRAPHY':
-                return { typography: [] }
+                return { success: true, data: this.typographyExtractor.extract() }
+
+            case 'LOCATE_TYPOGRAPHY': {
+                const request = message.data as LocateTypographyRequest
+                const result = this.typographyExtractor.locateByKey(request.key)
+                return { success: true, data: result }
+            }
 
             case 'EXTRACT_ASSETS':
                 return { assets: [] }
