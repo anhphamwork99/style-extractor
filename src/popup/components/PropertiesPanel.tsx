@@ -33,33 +33,33 @@ export function PropertiesPanel({ element }: PropertiesPanelProps) {
             <PropertySection
                 title="Layout"
                 icon="📐"
-                properties={element.layout}
+                properties={element.layout as unknown as Record<string, string>}
                 defaultOpen={true}
             />
 
             <PropertySection
                 title="Typography"
                 icon="🔤"
-                properties={element.typography}
+                properties={element.typography as unknown as Record<string, string>}
                 defaultOpen={true}
             />
 
             <PropertySection
                 title="Background"
                 icon="🎨"
-                properties={element.background}
+                properties={element.background as unknown as Record<string, string>}
             />
 
             <PropertySection
                 title="Border"
                 icon="🔲"
-                properties={element.border}
+                properties={element.border as unknown as Record<string, string>}
             />
 
             <PropertySection
                 title="Effects"
                 icon="✨"
-                properties={element.effects}
+                properties={element.effects as unknown as Record<string, string>}
             />
 
             {/* CSS Variables */}

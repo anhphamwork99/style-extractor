@@ -8,7 +8,7 @@
 
 **Milestone**: v1.0 (Full Clone)
 **Phase**: 3 - CSS Properties Panel
-**Status**: 📋 Planned (3 plans in 2 waves, ready for execution)
+**Status**: 🔄 In Progress (Plan 01 complete, Plans 02-03 pending)
 
 ---
 
@@ -115,6 +115,22 @@
 - 2 commits: `feat(02-01): update overlay and tooltip styles`, `feat(02-01): add highlighter module`
 
 **Plan 01 COMPLETE. Next Action**: Execute Plan 02 — Content Script Integration
+
+### 2026-02-07 — Phase 3, Plan 01: Extract Full CSS Properties
+
+- Expanded `src/shared/types.ts` with 6 property section interfaces:
+  - `LayoutProperties` (27 props: position, flex, grid)
+  - `BoxModelProperties` (9 props: margin, padding, box-sizing)
+  - `TypographyProperties` (12 props: font, text, color)
+  - `BackgroundProperties` (6 props: color, image, size, position)
+  - `BorderProperties` (18 props: width, style, color, radius, outline)
+  - `EffectsProperties` (12 props: opacity, shadow, transform, filter)
+- Added `CSSVariable` interface (name, value, resolved)
+- Expanded `InspectedElement` with all sections + backward-compat `computedStyles`
+- Rewrote `extractElementData()` in `content.ts` — populates all 6 sections from `getComputedStyle`
+- Added `extractCSSVariables()` — scans inline styles + CORS-safe stylesheet scanning
+- TypeScript: 0 errors
+- 2 commits: `feat(03-01)`
 
 ---
 
