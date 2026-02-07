@@ -2,12 +2,14 @@ import type { CSSVariable, ExtensionMessage, InspectedElement, PageData, LocateT
 import { Highlighter } from './highlighter'
 import { ColorExtractor } from './color-extractor'
 import { TypographyExtractor } from './typography-extractor'
+import { AssetExtractor } from './asset-extractor'
 
 class CSSBuilderContent {
     private isActive = false
     private highlighter: Highlighter
     private colorExtractor: ColorExtractor
     private typographyExtractor: TypographyExtractor
+    private assetExtractor: AssetExtractor
 
     // Bound event handlers (for proper removeEventListener)
     private boundMouseOver: (e: MouseEvent) => void
@@ -19,6 +21,7 @@ class CSSBuilderContent {
         this.highlighter = new Highlighter()
         this.colorExtractor = new ColorExtractor()
         this.typographyExtractor = new TypographyExtractor()
+        this.assetExtractor = new AssetExtractor()
 
         // Bind event handlers
         this.boundMouseOver = this.onMouseOver.bind(this)
@@ -62,7 +65,7 @@ class CSSBuilderContent {
             }
 
             case 'EXTRACT_ASSETS':
-                return { assets: [] }
+                return { success: true, data: this.assetExtractor.extract() }
 
             default:
                 return { success: false, error: 'Unknown action' }
