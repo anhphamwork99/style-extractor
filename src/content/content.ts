@@ -1,4 +1,4 @@
-import type { ExtensionMessage, InspectedElement, PageData } from '../shared/types'
+import type { CSSVariable, ExtensionMessage, InspectedElement, PageData } from '../shared/types'
 import { Highlighter } from './highlighter'
 
 class CSSBuilderContent {
@@ -150,7 +150,7 @@ class CSSBuilderContent {
 
     private extractElementData(element: Element): InspectedElement {
         const rect = element.getBoundingClientRect()
-        const computed = window.getComputedStyle(element)
+        const cs = window.getComputedStyle(element)
 
         return {
             tagName: element.tagName.toLowerCase(),
@@ -164,16 +164,162 @@ class CSSBuilderContent {
                 top: Math.round(rect.top),
                 left: Math.round(rect.left),
             },
+            layout: {
+                display: cs.display,
+                position: cs.position,
+                top: cs.top,
+                right: cs.right,
+                bottom: cs.bottom,
+                left: cs.left,
+                width: cs.width,
+                height: cs.height,
+                minWidth: cs.minWidth,
+                maxWidth: cs.maxWidth,
+                minHeight: cs.minHeight,
+                maxHeight: cs.maxHeight,
+                overflow: cs.overflow,
+                overflowX: cs.overflowX,
+                overflowY: cs.overflowY,
+                float: cs.float,
+                clear: cs.clear,
+                zIndex: cs.zIndex,
+                flexDirection: cs.flexDirection,
+                flexWrap: cs.flexWrap,
+                justifyContent: cs.justifyContent,
+                alignItems: cs.alignItems,
+                alignSelf: cs.alignSelf,
+                flex: cs.flex,
+                gap: cs.gap,
+                gridTemplateColumns: cs.gridTemplateColumns,
+                gridTemplateRows: cs.gridTemplateRows,
+            },
+            boxModel: {
+                marginTop: cs.marginTop,
+                marginRight: cs.marginRight,
+                marginBottom: cs.marginBottom,
+                marginLeft: cs.marginLeft,
+                paddingTop: cs.paddingTop,
+                paddingRight: cs.paddingRight,
+                paddingBottom: cs.paddingBottom,
+                paddingLeft: cs.paddingLeft,
+                boxSizing: cs.boxSizing,
+            },
+            typography: {
+                fontFamily: cs.fontFamily,
+                fontSize: cs.fontSize,
+                fontWeight: cs.fontWeight,
+                fontStyle: cs.fontStyle,
+                lineHeight: cs.lineHeight,
+                letterSpacing: cs.letterSpacing,
+                textAlign: cs.textAlign,
+                textDecoration: cs.textDecoration,
+                textTransform: cs.textTransform,
+                color: cs.color,
+                wordSpacing: cs.wordSpacing,
+                whiteSpace: cs.whiteSpace,
+            },
+            background: {
+                backgroundColor: cs.backgroundColor,
+                backgroundImage: cs.backgroundImage,
+                backgroundSize: cs.backgroundSize,
+                backgroundPosition: cs.backgroundPosition,
+                backgroundRepeat: cs.backgroundRepeat,
+                backgroundClip: cs.backgroundClip,
+            },
+            border: {
+                borderTopWidth: cs.borderTopWidth,
+                borderRightWidth: cs.borderRightWidth,
+                borderBottomWidth: cs.borderBottomWidth,
+                borderLeftWidth: cs.borderLeftWidth,
+                borderTopStyle: cs.borderTopStyle,
+                borderRightStyle: cs.borderRightStyle,
+                borderBottomStyle: cs.borderBottomStyle,
+                borderLeftStyle: cs.borderLeftStyle,
+                borderTopColor: cs.borderTopColor,
+                borderRightColor: cs.borderRightColor,
+                borderBottomColor: cs.borderBottomColor,
+                borderLeftColor: cs.borderLeftColor,
+                borderTopLeftRadius: cs.borderTopLeftRadius,
+                borderTopRightRadius: cs.borderTopRightRadius,
+                borderBottomRightRadius: cs.borderBottomRightRadius,
+                borderBottomLeftRadius: cs.borderBottomLeftRadius,
+                outline: cs.outline,
+                outlineOffset: cs.outlineOffset,
+            },
+            effects: {
+                opacity: cs.opacity,
+                boxShadow: cs.boxShadow,
+                textShadow: cs.textShadow,
+                transform: cs.transform,
+                transformOrigin: cs.transformOrigin,
+                transition: cs.transition,
+                filter: cs.filter,
+                backdropFilter: cs.backdropFilter,
+                mixBlendMode: cs.mixBlendMode,
+                cursor: cs.cursor,
+                pointerEvents: cs.pointerEvents,
+                visibility: cs.visibility,
+            },
+            cssVariables: this.extractCSSVariables(element),
+            // Keep backward compat
             computedStyles: {
-                fontFamily: computed.fontFamily,
-                fontSize: computed.fontSize,
-                fontWeight: computed.fontWeight,
-                color: computed.color,
-                backgroundColor: computed.backgroundColor,
-                display: computed.display,
-                position: computed.position,
+                fontFamily: cs.fontFamily,
+                fontSize: cs.fontSize,
+                fontWeight: cs.fontWeight,
+                color: cs.color,
+                backgroundColor: cs.backgroundColor,
+                display: cs.display,
+                position: cs.position,
             },
         }
+    }
+
+    private extractCSSVariables(element: Element): CSSVariable[] {
+        const variables: CSSVariable[] = []
+        const computed = window.getComputedStyle(element)
+
+        // Check inline style for CSS variables
+        const inlineStyle = (element as HTMLElement).style
+        if (inlineStyle) {
+            for (let i = 0; i < inlineStyle.length; i++) {
+                const prop = inlineStyle[i]
+                if (prop.startsWith('--')) {
+                    variables.push({
+                        name: prop,
+                        value: inlineStyle.getPropertyValue(prop),
+                        resolved: computed.getPropertyValue(prop),
+                    })
+                }
+            }
+        }
+
+        // Also scan stylesheets for variables applied to this element
+        try {
+            for (const sheet of document.styleSheets) {
+                try {
+                    for (const rule of sheet.cssRules) {
+                        if (rule instanceof CSSStyleRule && element.matches(rule.selectorText)) {
+                            for (let i = 0; i < rule.style.length; i++) {
+                                const prop = rule.style[i]
+                                if (prop.startsWith('--') && !variables.find(v => v.name === prop)) {
+                                    variables.push({
+                                        name: prop,
+                                        value: rule.style.getPropertyValue(prop),
+                                        resolved: computed.getPropertyValue(prop),
+                                    })
+                                }
+                            }
+                        }
+                    }
+                } catch {
+                    // CORS: can't access cross-origin stylesheets
+                }
+            }
+        } catch {
+            // Ignore stylesheet access errors
+        }
+
+        return variables
     }
 
     private getPageData(): PageData {
