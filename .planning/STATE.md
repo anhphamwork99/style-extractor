@@ -8,7 +8,7 @@
 
 **Milestone**: v2.0 (UI/UX Polish)
 **Phase**: 10 - UI/UX Overhaul
-**Status**: 📋 Planned (4 plans, 3 waves)
+**Status**: ✅ Complete (4 plans, 3 waves)
 
 ---
 
@@ -25,7 +25,7 @@
 | 7. Accessibility Tools | ⏭ Skipped | — | — |
 | 8. UI Polish & Advanced | ✅ Complete | 2026-02-07 | 2026-02-07 |
 | 9. Tech Debt Cleanup | ✅ Complete | 2026-02-07 | 2026-02-07 |
-| 10. UI/UX Overhaul | 🔲 Not planned | — | — |
+| 10. UI/UX Overhaul | ✅ Complete | 2026-02-07 | 2026-02-07 |
 
 ---
 
@@ -352,6 +352,32 @@
 - Net result: −74 lines of dead code
 
 **Phase 9 COMPLETE.**
+
+### 2026-02-07 — Phase 10: UI/UX Overhaul
+
+- **Plan 10-01 (Wave 1)**: Extension Lifecycle & Tab Behavior
+  - Auto-scan all data on mount (colors, typography, assets in parallel)
+  - Tab switch detection via `chrome.tabs.onActivated` + paused overlay
+  - Port-based cleanup: panel disconnect → forceDisable inspect mode
+  - Data lifted from child components to Popup.tsx (passed as props)
+- **Plan 10-02 (Wave 1)**: Theme System Refactor
+  - 3-state preference: system | light | dark (default: system)
+  - System detection via `prefers-color-scheme` media query
+  - Theme controls moved from header to Settings panel
+  - Reset to system option when non-system preference active
+- **Plan 10-03 (Wave 2)**: Linear UI Reskin
+  - Color palette: neutral grays (#1a1a1a / #fafafa), purple accent (#5B5BD6)
+  - Inter font via Google Fonts, antialiased rendering
+  - Subtle tabs, tighter spacing, reduced padding
+- **Plan 10-04 (Wave 3)**: Phosphor Icons Integration
+  - Installed @phosphor-icons/react, replaced all emoji icons
+  - Header: MagnifyingGlass, GearSix
+  - Sections: Ruler, TextAa, PaintBucket, Square, Sparkle, Lightning
+  - Chevrons: CaretDown/CaretRight; Feedback: Check
+- Build verified: 0 TS errors, 4597 modules, built in 5.71s
+- 4 commits: feat(10-01) through feat(10-04)
+
+**Phase 10 COMPLETE.**
 
 ---
 
