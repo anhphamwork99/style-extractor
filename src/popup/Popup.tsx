@@ -5,6 +5,8 @@ import { PropertiesPanel } from './components/PropertiesPanel'
 import { ColorPalette } from './components/ColorPalette'
 import { TypographyPanel } from './components/TypographyPanel'
 import { AssetsPanel } from './components/AssetsPanel'
+import { useTheme } from './hooks/useTheme'
+import { ThemeToggle } from './components/ThemeToggle'
 
 type TabType = 'overview' | 'colors' | 'typography' | 'assets'
 
@@ -12,6 +14,7 @@ export function Popup() {
     // Detect panel mode (set by sidepanel-main.tsx)
     const isPanelMode = document.documentElement.getAttribute('data-panel-mode') === 'side'
 
+    const { theme, toggleTheme } = useTheme()
     const [activeTab, setActiveTab] = useState<TabType>('overview')
     const [inspectMode, setInspectMode] = useState(false)
     const [pageData, setPageData] = useState<PageData | null>(null)
@@ -82,6 +85,7 @@ export function Popup() {
                     <span className="logo">CSS Builder</span>
                 </div>
                 <div className="header-actions">
+                    <ThemeToggle theme={theme} onToggle={toggleTheme} />
                     <button
                         className={`btn-icon ${inspectMode ? 'active' : ''}`}
                         onClick={handleInspectToggle}
