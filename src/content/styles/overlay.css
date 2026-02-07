@@ -10,6 +10,10 @@
     box-shadow: 0 0 0 1px rgba(0, 102, 255, 0.3);
     transition: all 0.08s ease-out;
     opacity: 0;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
 }
 
 #css-builder-tooltip {
@@ -25,11 +29,19 @@
     pointer-events: none;
     opacity: 0;
     transition: opacity 0.1s ease;
+    white-space: nowrap;
+    max-width: 400px;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 #css-builder-tooltip .tooltip-tag {
     color: #ff6b6b;
     font-weight: 500;
+}
+
+#css-builder-tooltip .tooltip-id {
+    color: #feca57;
 }
 
 #css-builder-tooltip .tooltip-class {
@@ -39,4 +51,10 @@
 #css-builder-tooltip .tooltip-dims {
     color: #a0a0a0;
     margin-left: 8px;
+}
+
+#css-builder-tooltip .tooltip-font {
+    color: #888;
+    font-size: 11px;
+    margin-top: 4px;
 }
