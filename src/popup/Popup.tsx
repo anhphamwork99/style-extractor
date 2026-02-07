@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { sendToContentScript } from '../shared/messaging'
 import type { PageData, InspectedElement, ExtensionMessage } from '../shared/types'
+import { PropertiesPanel } from './components/PropertiesPanel'
 
 type TabType = 'overview' | 'colors' | 'typography' | 'assets'
 
@@ -109,44 +110,7 @@ export function Popup() {
                     <div className="panel">
                         {/* Selected element info */}
                         {selectedElement && (
-                            <div className="selected-element">
-                                <div className="selected-element-header">
-                                    <span className="element-tag">&lt;{selectedElement.tagName}&gt;</span>
-                                    {selectedElement.id && (
-                                        <span className="element-id">#{selectedElement.id}</span>
-                                    )}
-                                    {selectedElement.className && (
-                                        <span className="element-class">.{selectedElement.className.split(' ')[0]}</span>
-                                    )}
-                                    <span className="element-dims">
-                                        {selectedElement.dimensions.width}×{selectedElement.dimensions.height}
-                                    </span>
-                                </div>
-                                <div className="selected-element-styles">
-                                    <div className="style-row">
-                                        <span className="style-label">Font</span>
-                                        <span className="style-value">
-                                            {selectedElement.computedStyles.fontFamily.split(',')[0].replace(/['"]/g, '')} {selectedElement.computedStyles.fontSize}
-                                        </span>
-                                    </div>
-                                    <div className="style-row">
-                                        <span className="style-label">Color</span>
-                                        <span className="style-value">{selectedElement.computedStyles.color}</span>
-                                    </div>
-                                    <div className="style-row">
-                                        <span className="style-label">Background</span>
-                                        <span className="style-value">{selectedElement.computedStyles.backgroundColor}</span>
-                                    </div>
-                                    <div className="style-row">
-                                        <span className="style-label">Display</span>
-                                        <span className="style-value">{selectedElement.computedStyles.display}</span>
-                                    </div>
-                                    <div className="style-row">
-                                        <span className="style-label">Position</span>
-                                        <span className="style-value">{selectedElement.computedStyles.position}</span>
-                                    </div>
-                                </div>
-                            </div>
+                            <PropertiesPanel element={selectedElement} />
                         )}
 
                         {/* Stats */}
