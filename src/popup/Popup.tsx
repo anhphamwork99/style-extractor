@@ -230,7 +230,7 @@ export function Popup() {
                     <div className="panel">
                         {/* Selected element info */}
                         {selectedElement && (
-                            <PropertiesPanel element={selectedElement} />
+                            <PropertiesPanel element={selectedElement} colorFormat={preferences.colorFormat} />
                         )}
 
                         {pageData && (

@@ -6,9 +6,10 @@ import { Ruler, TextAa, PaintBucket, Square, Sparkle } from '@phosphor-icons/rea
 
 interface PropertiesPanelProps {
     element: InspectedElement
+    colorFormat?: 'hex' | 'rgb' | 'hsl'
 }
 
-export function PropertiesPanel({ element }: PropertiesPanelProps) {
+export function PropertiesPanel({ element, colorFormat = 'hex' }: PropertiesPanelProps) {
     return (
         <div className="properties-panel">
             {/* Element Header */}
@@ -43,24 +44,28 @@ export function PropertiesPanel({ element }: PropertiesPanelProps) {
                 icon={<TextAa size={14} />}
                 properties={element.typography as unknown as Record<string, string>}
                 defaultOpen={true}
+                colorFormat={colorFormat}
             />
 
             <PropertySection
                 title="Background"
                 icon={<PaintBucket size={14} />}
                 properties={element.background as unknown as Record<string, string>}
+                colorFormat={colorFormat}
             />
 
             <PropertySection
                 title="Border"
                 icon={<Square size={14} />}
                 properties={element.border as unknown as Record<string, string>}
+                colorFormat={colorFormat}
             />
 
             <PropertySection
                 title="Effects"
                 icon={<Sparkle size={14} />}
                 properties={element.effects as unknown as Record<string, string>}
+                colorFormat={colorFormat}
             />
 
             {/* CSS Variables */}

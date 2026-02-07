@@ -163,3 +163,19 @@ export function isLightColor(rgba: RGBA): boolean {
     const luminance = (0.299 * rgba.r + 0.587 * rgba.g + 0.114 * rgba.b) / 255
     return luminance > 0.5
 }
+
+/**
+ * Convert any CSS color string to the desired format.
+ * Returns the original string if it cannot be parsed as a color.
+ */
+export function formatColorAs(raw: string, format: 'hex' | 'rgb' | 'hsl'): string {
+    const rgba = parseColor(raw)
+    if (!rgba) return raw
+
+    switch (format) {
+        case 'hex': return rgbaToHex(rgba)
+        case 'rgb': return formatRgb(rgba)
+        case 'hsl': return formatHsl(rgbaToHsl(rgba))
+        default: return raw
+    }
+}

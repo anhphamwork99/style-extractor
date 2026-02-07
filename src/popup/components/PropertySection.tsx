@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { PropertyRow } from './PropertyRow'
 import { CaretDown, CaretRight } from '@phosphor-icons/react'
+import { formatColorAs } from '../../shared/color-utils'
 
 interface PropertySectionProps {
     title: string
@@ -11,7 +12,19 @@ interface PropertySectionProps {
     labels?: Record<string, string>
     /** Default values to dim */
     defaults?: Record<string, string>
+    /** Color format preference — if set, color values are converted */
+    colorFormat?: 'hex' | 'rgb' | 'hsl'
 }
+
+// Property keys that contain color values
+const COLOR_PROPERTY_KEYS = new Set([
+    'color',
+    'backgroundColor',
+    'borderTopColor',
+    'borderRightColor',
+    'borderBottomColor',
+    'borderLeftColor',
+])
 
 // Human-readable labels for CSS properties
 const DEFAULT_LABELS: Record<string, string> = {
@@ -85,7 +98,27 @@ const COMMON_DEFAULTS: Record<string, string> = {
     pointerEvents: 'auto', visibility: 'visible',
 }
 
-export function PropertySection({ title, icon, properties, defaultOpen = false, labels, defaults }: PropertySectionProps) {
+/**
+ * Format value based on whether this property is a color.
+ * Handles both pure color props and compound values with embedded colors.
+ */
+function formatValue(key: string, value: string, colorFormat?: 'hex' | 'rgb' | 'hsl'): string {
+    if (!colorFormat) return value
+
+    // Direct color properties — convert the whole value
+    if (COLOR_PROPERTY_KEYS.has(key)) {
+        return formatColorAs(value, colorFormat)
+    }
+
+    // Compound properties that may embed colors (outline, textDecoration, boxShadow, etc.)
+    if (colorFormat !== 'rgb' && /rgba?\(/.test(value)) {
+        return value.replace(/rgba?\([^)]+\)/g, match => formatColorAs(match, colorFormat))
+    }
+
+    return value
+}
+
+export function PropertySection({ title, icon, properties, defaultOpen = false, labels, defaults, colorFormat }: PropertySectionProps) {
     const [isOpen, setIsOpen] = useState(defaultOpen)
     const mergedLabels = labels ? { ...DEFAULT_LABELS, ...labels } : DEFAULT_LABELS
     const mergedDefaults = defaults ? { ...COMMON_DEFAULTS, ...defaults } : COMMON_DEFAULTS
@@ -114,7 +147,7 @@ export function PropertySection({ title, icon, properties, defaultOpen = false, 
                         <PropertyRow
                             key={key}
                             label={mergedLabels[key] || key}
-                            value={value}
+                            value={formatValue(key, value, colorFormat)}
                             isDefault={mergedDefaults[key] !== undefined && value === mergedDefaults[key]}
                         />
                     ))}
