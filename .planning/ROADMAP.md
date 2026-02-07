@@ -175,14 +175,16 @@
 
 **Gap Closure**: From `.planning/v1.0-MILESTONE-AUDIT.md`
 
+**Status**: ✅ Complete (2026-02-07)
+
 **Success Criteria**:
-- [ ] `getPageData()` removed or returns real counts
-- [ ] Unused `computedStyles` field removed from InspectedElement
-- [ ] `UserPreferences.darkMode` removed (use dedicated getTheme/setTheme)
-- [ ] `BoxModelDiagram.formatPx` no-op replace fixed
-- [ ] Overview stats grid removed or hidden (UI-02 dropped)
-- [ ] `typographyUnit` field cleaned up from UserPreferences
-- [ ] Build passes with 0 errors
+- [x] `getPageData()` cleaned — stats fields removed, keeps title/url
+- [x] Unused `computedStyles` field removed from InspectedElement
+- [x] `UserPreferences.darkMode` removed (use dedicated getTheme/setTheme)
+- [x] `BoxModelDiagram.formatPx` no-op replace fixed
+- [x] Overview stats grid removed (UI-02 dropped)
+- [x] `typographyUnit` field cleaned up from UserPreferences
+- [x] Build passes with 0 errors
 
 **Approach**: Single cleanup plan, all items in one pass
 
