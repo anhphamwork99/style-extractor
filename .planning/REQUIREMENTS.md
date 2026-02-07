@@ -50,11 +50,11 @@
 
 ### UI/UX (UI)
 
-- [ ] **UI-01**: Popup với tabs: Overview, Colors, Typography, Assets
-- [ ] ~~**UI-02**: Overview stats (color count, font count, asset count)~~ (dropped)
-- [ ] **UI-03**: Sidebar mode for persistent inspection
-- [ ] **UI-04**: Dark/Light theme toggle
-- [ ] **UI-05**: Settings panel (color format preference, units)
+- [x] **UI-01**: Popup với tabs: Overview, Colors, Typography, Assets
+- [x] ~~**UI-02**: Overview stats (color count, font count, asset count)~~ (dropped)
+- [x] **UI-03**: Sidebar mode for persistent inspection
+- [x] **UI-04**: Dark/Light theme toggle
+- [x] **UI-05**: Settings panel (color format preference, units)
 
 ### Technical (TECH)
 
@@ -94,7 +94,7 @@
 | TYP-01, TYP-02, TYP-03, TYP-04, TYP-05 | Phase 5 | ✅ Complete |
 | AST-01, AST-02, AST-03, AST-04, AST-05, AST-06 | Phase 6 | ✅ Complete |
 | ACC-01, ACC-02, ACC-03 | Phase 7 | ⏭ Skipped |
-| UI-01, UI-02, UI-03, UI-04, UI-05 | Phase 8 | — |
+| UI-01, UI-02, UI-03, UI-04, UI-05 | Phase 8 | ✅ Done |
 
 ---
 *Last updated: 2026-02-07*

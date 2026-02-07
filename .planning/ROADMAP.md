@@ -156,12 +156,14 @@
 
 **Requirements**: UI-01, UI-02, UI-03, UI-04, UI-05
 
+**Status**: ✅ Complete (2026-02-07)
+
 **Success Criteria**:
-- [ ] Tab navigation smooth và styled
-- [ ] ~~Overview shows stats at a glance~~ (dropped)
-- [ ] Side panel mode (default) + popup option
-- [ ] Dark/Light theme with toggle (color swap only)
-- [ ] Settings: color format preference (hex/rgb/hsl), saved to storage
+- [x] Tab navigation smooth và styled
+- [x] ~~Overview shows stats at a glance~~ (dropped)
+- [x] Side panel mode (default) + popup option
+- [x] Dark/Light theme with toggle (color swap only)
+- [x] Settings: color format preference (hex/rgb/hsl), saved to storage
 
 **Approach**: CSS variables for theming, Chrome Side Panel API, chrome.storage settings
 
