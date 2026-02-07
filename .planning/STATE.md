@@ -8,7 +8,7 @@
 
 **Milestone**: v1.0 (Full Clone)
 **Phase**: 8 - UI Polish & Advanced Features
-**Status**: 🔄 In progress (Plan 08-01 complete)
+**Status**: 🔄 In progress (Plan 08-01, 08-02 complete)
 
 ---
 
@@ -304,6 +304,20 @@
 - 1 commit: `feat(08-01): extract CSS custom properties and define dark/light themes`
 
 **Plan 01 COMPLETE. Next Action**: Execute Plan 08-02
+
+### 2026-02-07 — Phase 8, Plan 02: Side Panel Mode
+
+- Created `src/popup/sidepanel.html` — HTML entry point for side panel
+- Created `src/popup/sidepanel-main.tsx` — React bootstrap with `data-panel-mode="side"` attribute
+- Updated `src/manifest.ts` — added `side_panel.default_path` and `'sidePanel'` permission
+- Updated `vite.config.ts` — added `sidepanel` as second rollupOptions.input entry
+- Updated `src/background/service-worker.ts` — `openPanelOnActionClick: true` makes side panel default
+- Updated `src/popup/Popup.tsx` — detects panel mode, applies `app--side-panel` or `app--popup` class
+- Updated `src/popup/popup.css` — side panel layout: full viewport width/height vs popup's 360px
+- Build verified: 0 TS errors, 52 modules, 13 output files
+- 2 commits: `feat(08-02)` for each task
+
+**Plan 02 COMPLETE. Next Action**: Execute Plan 08-03
 
 ---
 
