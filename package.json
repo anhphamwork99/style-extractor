@@ -1,7 +1,7 @@
 {
-  "name": "css-builder",
+  "name": "style-extractor",
   "version": "1.0.0",
-  "description": "",
+  "description": "Chrome Extension to inspect CSS properties from any website",
   "main": "index.js",
   "scripts": {
     "dev": "vite",

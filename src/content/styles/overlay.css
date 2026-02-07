@@ -1,7 +1,7 @@
-/* CSS Builder Overlay Styles */
+/* Style Extractor Overlay Styles */
 /* These are injected into all pages */
 
-#css-builder-overlay {
+#style-extractor-overlay {
     position: fixed;
     pointer-events: none;
     z-index: 2147483647;
@@ -16,7 +16,7 @@
     height: 0;
 }
 
-#css-builder-tooltip {
+#style-extractor-tooltip {
     position: fixed;
     z-index: 2147483647;
     background: #1a1a2e;
@@ -35,25 +35,25 @@
     text-overflow: ellipsis;
 }
 
-#css-builder-tooltip .tooltip-tag {
+#style-extractor-tooltip .tooltip-tag {
     color: #ff6b6b;
     font-weight: 500;
 }
 
-#css-builder-tooltip .tooltip-id {
+#style-extractor-tooltip .tooltip-id {
     color: #feca57;
 }
 
-#css-builder-tooltip .tooltip-class {
+#style-extractor-tooltip .tooltip-class {
     color: #74b9ff;
 }
 
-#css-builder-tooltip .tooltip-dims {
+#style-extractor-tooltip .tooltip-dims {
     color: #a0a0a0;
     margin-left: 8px;
 }
 
-#css-builder-tooltip .tooltip-font {
+#style-extractor-tooltip .tooltip-font {
     color: #888;
     font-size: 11px;
     margin-top: 4px;

@@ -20,7 +20,7 @@ export function AssetCard({ asset }: AssetCardProps) {
                 setTimeout(() => URL.revokeObjectURL(blobUrl), 1000)
             }
         } catch (err) {
-            console.error('[CSS Builder] Download failed:', err)
+            console.error('[Style Extractor] Download failed:', err)
             // Fallback: open in new tab
             window.open(asset.url, '_blank')
         }

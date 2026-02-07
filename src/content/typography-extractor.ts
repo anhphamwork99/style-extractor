@@ -140,13 +140,13 @@ export class TypographyExtractor {
      * Removes highlight after 2 seconds.
      */
     private highlightElements(elements: Element[]): void {
-        const HIGHLIGHT_CLASS = 'css-builder-typo-highlight'
+        const HIGHLIGHT_CLASS = 'style-extractor-typo-highlight'
         const HIGHLIGHT_DURATION = 2000
 
         // Inject highlight style if not present
-        if (!document.getElementById('css-builder-typo-highlight-style')) {
+        if (!document.getElementById('style-extractor-typo-highlight-style')) {
             const style = document.createElement('style')
-            style.id = 'css-builder-typo-highlight-style'
+            style.id = 'style-extractor-typo-highlight-style'
             style.textContent = `
                 .${HIGHLIGHT_CLASS} {
                     outline: 2px solid #0066ff !important;

@@ -39,7 +39,7 @@ class CSSBuilderContent {
             return true
         })
 
-        console.log('[CSS Builder] Content script loaded')
+        console.log('[Style Extractor] Content script loaded')
     }
 
     private async handleMessage(message: ExtensionMessage) {
@@ -85,7 +85,7 @@ class CSSBuilderContent {
     }
 
     private enableInspect() {
-        console.log('[CSS Builder] Inspect mode ON')
+        console.log('[Style Extractor] Inspect mode ON')
         document.body.style.cursor = 'crosshair'
 
         // Enable highlighter (creates overlay + tooltip)
@@ -99,7 +99,7 @@ class CSSBuilderContent {
     }
 
     private disableInspect() {
-        console.log('[CSS Builder] Inspect mode OFF')
+        console.log('[Style Extractor] Inspect mode OFF')
         document.body.style.cursor = ''
 
         // Disable highlighter (removes overlay + tooltip)
@@ -141,7 +141,7 @@ class CSSBuilderContent {
             data: elementData,
         })
 
-        console.log('[CSS Builder] Element selected:', elementData.tagName, elementData.className)
+        console.log('[Style Extractor] Element selected:', elementData.tagName, elementData.className)
     }
 
     private onKeyDown(e: KeyboardEvent) {

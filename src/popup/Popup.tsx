@@ -86,7 +86,7 @@ export function Popup() {
         <div className={`app ${isPanelMode ? 'app--side-panel' : 'app--popup'}`}>
             <header className="header">
                 <div className="header-title">
-                    <span className="logo">CSS Builder</span>
+                    <span className="logo">Style Extractor</span>
                 </div>
                 <div className="header-actions">
                     <ThemeToggle theme={theme} onToggle={toggleTheme} />

@@ -4,7 +4,7 @@ import type { ExtensionMessage } from '../shared/types'
 // When user clicks the extension icon, open side panel instead of popup
 // The popup will still work if opened explicitly
 chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true })
-    .catch((error) => console.error('[CSS Builder] Side panel setup error:', error))
+    .catch((error) => console.error('[Style Extractor] Side panel setup error:', error))
 
 // Listen for messages from popup AND content script
 chrome.runtime.onMessage.addListener((message: ExtensionMessage, sender, sendResponse) => {
@@ -59,4 +59,4 @@ async function handleMessage(
 }
 
 // Log when service worker starts
-console.log('[CSS Builder] Background service worker started')
+console.log('[Style Extractor] Background service worker started')

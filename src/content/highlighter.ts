@@ -79,14 +79,14 @@ export class Highlighter {
     private createOverlay(): void {
         if (this.overlay) return
         this.overlay = document.createElement('div')
-        this.overlay.id = 'css-builder-overlay'
+        this.overlay.id = 'style-extractor-overlay'
         document.body.appendChild(this.overlay)
     }
 
     private createTooltip(): void {
         if (this.tooltip) return
         this.tooltip = document.createElement('div')
-        this.tooltip.id = 'css-builder-tooltip'
+        this.tooltip.id = 'style-extractor-tooltip'
         document.body.appendChild(this.tooltip)
     }
 
