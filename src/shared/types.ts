@@ -260,3 +260,39 @@ export interface LocateTypographyRequest {
     /** The deduplication key of the typography style to locate */
     key: string
 }
+
+// ═══════════════════════════════════════
+// Asset Extraction Types (Phase 6)
+// ═══════════════════════════════════════
+
+export type AssetType = 'image' | 'svg' | 'background'
+
+export interface ExtractedAsset {
+    /** Asset type category */
+    type: AssetType
+    /** URL for images/backgrounds, data URI for inline SVGs */
+    url: string
+    /** Derived filename for download */
+    fileName: string
+    /** Natural/rendered width in pixels */
+    width: number
+    /** Natural/rendered height in pixels */
+    height: number
+    /** Source tag name (img, svg, div, etc.) */
+    element: string
+    /** MIME type if detectable (image/png, image/svg+xml, etc.) */
+    mimeType: string
+}
+
+export interface AssetData {
+    /** All extracted assets */
+    assets: ExtractedAsset[]
+    /** Count breakdown by type */
+    counts: {
+        images: number
+        svgs: number
+        backgrounds: number
+    }
+    /** Total elements scanned */
+    totalScanned: number
+}
