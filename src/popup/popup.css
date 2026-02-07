@@ -230,11 +230,14 @@ body {
 .btn-icon {
   background: transparent;
   border: none;
-  padding: 8px;
+  padding: 6px;
   cursor: pointer;
   border-radius: 6px;
   font-size: 16px;
   transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .btn-icon:hover {
@@ -566,6 +569,18 @@ body {
   overflow: hidden;
   text-overflow: ellipsis;
   text-align: right;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.property-color-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1px solid var(--border-default);
+  flex-shrink: 0;
+  display: inline-block;
 }
 
 /* CSS Variable rows */
@@ -620,7 +635,7 @@ body {
   background: var(--box-margin-bg);
   border: 1px dashed var(--box-margin-border);
   border-radius: 6px;
-  padding: 20px 24px;
+  padding: 28px 24px 20px;
   position: relative;
 }
 
@@ -628,7 +643,7 @@ body {
   background: var(--box-border-bg);
   border: 1px solid var(--box-border-border);
   border-radius: 4px;
-  padding: 20px 24px;
+  padding: 28px 24px 20px;
   position: relative;
 }
 
@@ -823,13 +838,12 @@ body {
 }
 
 .swatch-label {
-  font-size: 9px;
+  font-size: 11px;
   font-family: 'SF Mono', 'Fira Code', monospace;
   font-weight: 600;
   text-transform: uppercase;
   opacity: 0;
   transition: opacity 0.15s;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
 }
 
 .color-swatch:hover .swatch-label,
@@ -912,6 +926,8 @@ body {
 
 .color-group-icon {
   font-size: 14px;
+  display: flex;
+  align-items: center;
 }
 
 .color-group-title {
@@ -1325,26 +1341,41 @@ body {
 
 /* ─── Download Overlay ──────────────────── */
 
-.asset-download-overlay {
+.asset-actions-overlay {
   position: absolute;
   inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 0, 0, 0.6);
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.5);
   opacity: 0;
   transition: opacity 0.15s ease;
-  pointer-events: none;
+  border-radius: 6px;
 }
 
-.asset-card:hover .asset-download-overlay {
+.asset-card:hover .asset-actions-overlay {
   opacity: 1;
 }
 
-.asset-download-icon {
-  font-size: 20px;
-  color: var(--text-heading);
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+.asset-action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: none;
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+  backdrop-filter: blur(4px);
+}
+
+.asset-action-btn:hover {
+  background: rgba(255, 255, 255, 0.35);
+  transform: scale(1.08);
 }
 
 /* ═══════════════════════════════════════════════════
@@ -1366,7 +1397,7 @@ body {
   font-size: 12px;
   font-weight: 600;
   color: var(--text-heading);
-  margin-bottom: 16px;
+  margin-bottom: 20px;
 }
 
 .settings-section-desc {
@@ -1429,7 +1460,7 @@ body {
    ═══════════════════════════════════════════════════ */
 
 .paused-overlay {
-  position: absolute;
+  position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.7);
   backdrop-filter: blur(6px);

@@ -8,7 +8,7 @@ import { AssetsPanel } from './components/AssetsPanel'
 import { useTheme } from './hooks/useTheme'
 import { usePreferences } from './hooks/usePreferences'
 import { SettingsPanel } from './components/SettingsPanel'
-import { Crosshair, GearSix, ArrowsClockwise } from '@phosphor-icons/react'
+import { Code, GearSix, ArrowsClockwise } from '@phosphor-icons/react'
 
 
 const DevAgentation = import.meta.env.DEV
@@ -89,6 +89,7 @@ export function Popup() {
         const listener = (message: ExtensionMessage) => {
             if (message.action === 'ELEMENT_SELECTED') {
                 setSelectedElement(message.data as InspectedElement)
+                setActiveTab('overview')
             }
             if (message.action === 'TOGGLE_INSPECT' && message.data) {
                 const data = message.data as { isActive: boolean; source?: string }
@@ -206,7 +207,7 @@ export function Popup() {
                         title="Toggle Inspect Mode"
                         disabled={isPaused}
                     >
-                        <Crosshair size={16} weight={inspectMode ? 'fill' : 'regular'} />
+                        <Code size={16} weight={inspectMode ? 'fill' : 'regular'} />
                     </button>
                 </div>
             </header>

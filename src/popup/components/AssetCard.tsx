@@ -1,29 +1,80 @@
+import { useState } from 'react'
 import type { ExtractedAsset } from '../../shared/types'
+import { DownloadSimple, Copy, Check } from '@phosphor-icons/react'
 
 interface AssetCardProps {
     asset: ExtractedAsset
 }
 
 export function AssetCard({ asset }: AssetCardProps) {
-    const handleDownload = async () => {
+    const [copied, setCopied] = useState(false)
+
+    const handleDownload = async (e: React.MouseEvent) => {
+        e.stopPropagation()
         try {
             if (asset.url.startsWith('data:')) {
-                // Data URI (SVGs) — direct download
                 triggerDownload(asset.url, asset.fileName)
             } else {
-                // URL-based assets — fetch as blob for cross-origin support
                 const response = await fetch(asset.url)
                 const blob = await response.blob()
                 const blobUrl = URL.createObjectURL(blob)
                 triggerDownload(blobUrl, asset.fileName)
-                // Clean up blob URL after short delay
                 setTimeout(() => URL.revokeObjectURL(blobUrl), 1000)
             }
         } catch (err) {
             console.error('[Style Extractor] Download failed:', err)
-            // Fallback: open in new tab
             window.open(asset.url, '_blank')
         }
+    }
+
+    const handleCopyImage = async (e: React.MouseEvent) => {
+        e.stopPropagation()
+        try {
+            if (asset.type === 'svg') {
+                // SVG: copy as text markup
+                let svgText: string
+                if (asset.url.startsWith('data:image/svg+xml')) {
+                    const comma = asset.url.indexOf(',')
+                    const encoded = asset.url.slice(comma + 1)
+                    svgText = asset.url.includes('base64')
+                        ? atob(encoded)
+                        : decodeURIComponent(encoded)
+                } else {
+                    const res = await fetch(asset.url)
+                    svgText = await res.text()
+                }
+                await navigator.clipboard.writeText(svgText)
+            } else {
+                // Raster image: copy as PNG blob via canvas
+                const pngBlob = await convertToPng(asset.url)
+                await navigator.clipboard.write([
+                    new ClipboardItem({ 'image/png': pngBlob })
+                ])
+            }
+            setCopied(true)
+            setTimeout(() => setCopied(false), 1500)
+        } catch (err) {
+            console.error('[Style Extractor] Copy failed:', err)
+        }
+    }
+
+    const convertToPng = (url: string): Promise<Blob> => {
+        return new Promise((resolve, reject) => {
+            const img = new Image()
+            img.crossOrigin = 'anonymous'
+            img.onload = () => {
+                const canvas = document.createElement('canvas')
+                canvas.width = img.naturalWidth
+                canvas.height = img.naturalHeight
+                const ctx = canvas.getContext('2d')!
+                ctx.drawImage(img, 0, 0)
+                canvas.toBlob(blob => {
+                    blob ? resolve(blob) : reject(new Error('Canvas toBlob failed'))
+                }, 'image/png')
+            }
+            img.onerror = reject
+            img.src = url
+        })
     }
 
     const triggerDownload = (url: string, fileName: string) => {
@@ -46,7 +97,7 @@ export function AssetCard({ asset }: AssetCardProps) {
         : 'Unknown'
 
     return (
-        <div className="asset-card" onClick={handleDownload} title={`Download ${asset.fileName}`}>
+        <div className="asset-card" title={asset.fileName}>
             {/* Thumbnail */}
             <div className="asset-thumbnail">
                 <img
@@ -54,12 +105,28 @@ export function AssetCard({ asset }: AssetCardProps) {
                     alt={asset.fileName}
                     loading="lazy"
                     onError={(e) => {
-                        // Replace broken images with a placeholder
                         const target = e.target as HTMLImageElement
                         target.style.display = 'none'
                         target.parentElement!.classList.add('asset-thumbnail-broken')
                     }}
                 />
+                {/* Hover actions */}
+                <div className="asset-actions-overlay">
+                    <button
+                        className="asset-action-btn"
+                        onClick={handleDownload}
+                        title="Download asset"
+                    >
+                        <DownloadSimple size={16} weight="bold" />
+                    </button>
+                    <button
+                        className="asset-action-btn"
+                        onClick={handleCopyImage}
+                        title={asset.type === 'svg' ? 'Copy SVG' : 'Copy image'}
+                    >
+                        {copied ? <Check size={16} weight="bold" /> : <Copy size={16} weight="bold" />}
+                    </button>
+                </div>
             </div>
 
             {/* Info bar */}
@@ -68,11 +135,6 @@ export function AssetCard({ asset }: AssetCardProps) {
                 <span className={`asset-type-badge asset-type-${asset.type}`}>
                     {typeLabel[asset.type] || asset.type.toUpperCase()}
                 </span>
-            </div>
-
-            {/* Download overlay */}
-            <div className="asset-download-overlay">
-                <span className="asset-download-icon">⬇</span>
             </div>
         </div>
     )
