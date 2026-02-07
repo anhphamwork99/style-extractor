@@ -172,6 +172,25 @@ class CSSBuilderContent {
 
     // --- Data Extraction ---
 
+    /**
+     * Walk up the DOM tree to find the effective (visual) background color.
+     * getComputedStyle returns 'transparent' / rgba(0,0,0,0) for elements
+     * that inherit their background from a parent, so we traverse upward.
+     */
+    private getEffectiveBackgroundColor(element: Element): string {
+        let current: Element | null = element
+        while (current) {
+            const bg = window.getComputedStyle(current).backgroundColor
+            // Check if this element has a non-transparent background
+            if (bg && bg !== 'transparent' && bg !== 'rgba(0, 0, 0, 0)') {
+                return bg
+            }
+            current = current.parentElement
+        }
+        // Fallback: assume white if we reached the top without finding one
+        return 'rgb(255, 255, 255)'
+    }
+
     private extractElementData(element: Element): InspectedElement {
         const rect = element.getBoundingClientRect()
         const cs = window.getComputedStyle(element)
@@ -243,7 +262,7 @@ class CSSBuilderContent {
                 whiteSpace: cs.whiteSpace,
             },
             background: {
-                backgroundColor: cs.backgroundColor,
+                backgroundColor: this.getEffectiveBackgroundColor(element),
                 backgroundImage: cs.backgroundImage,
                 backgroundSize: cs.backgroundSize,
                 backgroundPosition: cs.backgroundPosition,

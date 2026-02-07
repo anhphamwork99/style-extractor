@@ -238,6 +238,7 @@ body {
 
 .btn-icon.active {
   background: var(--accent);
+  color: #ffffff;
 }
 
 .theme-toggle {
@@ -1360,7 +1361,7 @@ body {
   font-size: 12px;
   font-weight: 600;
   color: var(--text-heading);
-  margin-bottom: 4px;
+  margin-bottom: 12px;
 }
 
 .settings-section-desc {

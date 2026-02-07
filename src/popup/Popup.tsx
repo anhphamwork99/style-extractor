@@ -8,7 +8,7 @@ import { AssetsPanel } from './components/AssetsPanel'
 import { useTheme } from './hooks/useTheme'
 import { usePreferences } from './hooks/usePreferences'
 import { SettingsPanel } from './components/SettingsPanel'
-import { MagnifyingGlass, GearSix, ArrowsClockwise } from '@phosphor-icons/react'
+import { Crosshair, GearSix, ArrowsClockwise } from '@phosphor-icons/react'
 
 type TabType = 'overview' | 'colors' | 'typography' | 'assets' | 'settings'
 
@@ -198,7 +198,7 @@ export function Popup() {
                         title="Toggle Inspect Mode"
                         disabled={isPaused}
                     >
-                        <MagnifyingGlass size={16} weight={inspectMode ? 'fill' : 'regular'} />
+                        <Crosshair size={16} weight={inspectMode ? 'fill' : 'regular'} />
                     </button>
                 </div>
             </header>
