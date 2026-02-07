@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Check } from '@phosphor-icons/react'
 
 interface PropertyRowProps {
     label: string
@@ -35,7 +36,7 @@ export function PropertyRow({ label, value, isDefault }: PropertyRowProps) {
         >
             <span className="property-label">{label}</span>
             <span className="property-value">
-                {copied ? '✓ Copied' : value}
+                {copied ? <><Check size={12} /> Copied</> : value}
             </span>
         </div>
     )

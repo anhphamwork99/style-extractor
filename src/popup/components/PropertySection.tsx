@@ -1,9 +1,10 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { PropertyRow } from './PropertyRow'
+import { CaretDown, CaretRight } from '@phosphor-icons/react'
 
 interface PropertySectionProps {
     title: string
-    icon: string
+    icon: ReactNode
     properties: Record<string, string>
     defaultOpen?: boolean
     /** Labels to display (maps property key to human label) */
@@ -105,7 +106,7 @@ export function PropertySection({ title, icon, properties, defaultOpen = false, 
                 {nonDefaultCount > 0 && (
                     <span className="prop-section-badge">{nonDefaultCount}</span>
                 )}
-                <span className="prop-section-chevron">{isOpen ? '▾' : '▸'}</span>
+                <span className="prop-section-chevron">{isOpen ? <CaretDown size={12} /> : <CaretRight size={12} />}</span>
             </button>
             {isOpen && (
                 <div className="prop-section-body">

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import type { TypographyData } from '../../shared/types'
 import { FontCard } from './FontCard'
+import { CaretDown, CaretRight } from '@phosphor-icons/react'
 
 interface TypographyPanelProps {
     data: TypographyData | null
@@ -67,7 +68,7 @@ export function TypographyPanel({ data, loading }: TypographyPanelProps) {
                             onClick={() => toggleGroup(group.fontFamily)}
                         >
                             <span className="typo-group-chevron">
-                                {expandedGroups.has(group.fontFamily) ? '▾' : '▸'}
+                                {expandedGroups.has(group.fontFamily) ? <CaretDown size={12} /> : <CaretRight size={12} />}
                             </span>
                             <span className="typo-group-name">{group.fontFamily}</span>
                             <span className="typo-group-badge">

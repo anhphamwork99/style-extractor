@@ -8,6 +8,7 @@ import { AssetsPanel } from './components/AssetsPanel'
 import { useTheme } from './hooks/useTheme'
 import { usePreferences } from './hooks/usePreferences'
 import { SettingsPanel } from './components/SettingsPanel'
+import { MagnifyingGlass, GearSix } from '@phosphor-icons/react'
 
 type TabType = 'overview' | 'colors' | 'typography' | 'assets' | 'settings'
 
@@ -33,12 +34,12 @@ export function Popup() {
     const [originalTabId, setOriginalTabId] = useState<number | null>(null)
     const [isPaused, setIsPaused] = useState(false)
 
-    const tabs: { id: TabType; label: string }[] = [
+    const tabs: { id: TabType; label: string | React.ReactNode }[] = [
         { id: 'overview', label: 'Overview' },
         { id: 'colors', label: 'Colors' },
         { id: 'typography', label: 'Typography' },
         { id: 'assets', label: 'Assets' },
-        { id: 'settings', label: '⚙️' },
+        { id: 'settings', label: <GearSix size={16} /> },
     ]
 
     // Auto-scan all data + load page data on mount
@@ -170,7 +171,7 @@ export function Popup() {
                         title="Toggle Inspect Mode"
                         disabled={isPaused}
                     >
-                        🔍
+                        <MagnifyingGlass size={16} weight={inspectMode ? 'fill' : 'regular'} />
                     </button>
                 </div>
             </header>
@@ -213,7 +214,7 @@ export function Popup() {
                             <p className="placeholder">
                                 {inspectMode
                                     ? 'Hover over elements on the page'
-                                    : 'Click 🔍 to start inspecting'}
+                                    : 'Click the inspect icon to start inspecting'}
                             </p>
                         )}
                     </div>

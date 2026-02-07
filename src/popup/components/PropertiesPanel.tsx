@@ -2,6 +2,7 @@ import type { InspectedElement } from '../../shared/types'
 import { PropertySection } from './PropertySection'
 import { BoxModelDiagram } from './BoxModelDiagram'
 import { CSSVariablesSection } from './CSSVariablesSection'
+import { Ruler, TextAa, PaintBucket, Square, Sparkle } from '@phosphor-icons/react'
 
 interface PropertiesPanelProps {
     element: InspectedElement
@@ -32,33 +33,33 @@ export function PropertiesPanel({ element }: PropertiesPanelProps) {
             {/* Property Sections */}
             <PropertySection
                 title="Layout"
-                icon="📐"
+                icon={<Ruler size={14} />}
                 properties={element.layout as unknown as Record<string, string>}
                 defaultOpen={true}
             />
 
             <PropertySection
                 title="Typography"
-                icon="🔤"
+                icon={<TextAa size={14} />}
                 properties={element.typography as unknown as Record<string, string>}
                 defaultOpen={true}
             />
 
             <PropertySection
                 title="Background"
-                icon="🎨"
+                icon={<PaintBucket size={14} />}
                 properties={element.background as unknown as Record<string, string>}
             />
 
             <PropertySection
                 title="Border"
-                icon="🔲"
+                icon={<Square size={14} />}
                 properties={element.border as unknown as Record<string, string>}
             />
 
             <PropertySection
                 title="Effects"
-                icon="✨"
+                icon={<Sparkle size={14} />}
                 properties={element.effects as unknown as Record<string, string>}
             />
 

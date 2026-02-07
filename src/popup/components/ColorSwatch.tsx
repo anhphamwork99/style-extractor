@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react'
 import type { ExtractedColor } from '../../shared/types'
 import { formatRgb, formatHsl, isLightColor } from '../../shared/color-utils'
+import { Check } from '@phosphor-icons/react'
 
 type ColorFormat = 'hex' | 'rgb' | 'hsl'
 
@@ -77,7 +78,7 @@ export function ColorSwatch({ color, colorFormat = 'hex' }: ColorSwatchProps) {
                 title={`${color.hex} • ${color.count} uses • Right-click for formats`}
             >
                 <span className="swatch-label" style={{ color: textColor }}>
-                    {copied ? '✓' : getFormattedValue(colorFormat)}
+                    {copied ? <Check size={14} /> : getFormattedValue(colorFormat)}
                 </span>
             </div>
 

@@ -1,15 +1,17 @@
 import type { ColorGroup } from '../../shared/types'
 import { ColorSwatch } from './ColorSwatch'
+import { TextAa, PaintBucket, Square } from '@phosphor-icons/react'
+import type { ReactNode } from 'react'
 
 interface ColorGroupPanelProps {
     group: ColorGroup
     colorFormat?: 'hex' | 'rgb' | 'hsl'
 }
 
-const ICONS: Record<string, string> = {
-    typography: '🔤',
-    background: '🎨',
-    border: '🔲',
+const ICONS: Record<string, ReactNode> = {
+    typography: <TextAa size={14} />,
+    background: <PaintBucket size={14} />,
+    border: <Square size={14} />,
 }
 
 export function ColorGroupPanel({ group, colorFormat = 'hex' }: ColorGroupPanelProps) {
