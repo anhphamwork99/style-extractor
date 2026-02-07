@@ -27,11 +27,11 @@
 
 ### Typography (TYP)
 
-- [ ] **TYP-01**: Extract all fonts used on page
-- [ ] **TYP-02**: Group by font-family, size, weight combination
-- [ ] **TYP-03**: Show usage count per style
-- [ ] **TYP-04**: Sample text preview
-- [ ] **TYP-05**: Locate typography instances on page
+- [x] **TYP-01**: Extract all fonts used on page
+- [x] **TYP-02**: Group by font-family, size, weight combination
+- [x] **TYP-03**: Show usage count per style
+- [x] **TYP-04**: Sample text preview
+- [x] **TYP-05**: Locate typography instances on page
 
 ### Assets (AST)
 
@@ -91,7 +91,7 @@
 | INS-01, INS-02, INS-07 | Phase 2 | ✅ Done |
 | INS-03, INS-04, INS-05, INS-06 | Phase 3 | ✅ Done |
 | COL-01, COL-02, COL-03, COL-04, COL-05, COL-06 | Phase 4 | ✅ Done |
-| TYP-01, TYP-02, TYP-03, TYP-04, TYP-05 | Phase 5 | — |
+| TYP-01, TYP-02, TYP-03, TYP-04, TYP-05 | Phase 5 | ✅ Complete |
 | AST-01, AST-02, AST-03, AST-04, AST-05, AST-06 | Phase 6 | — |
 | ACC-01, ACC-02, ACC-03 | Phase 7 | — |
 | UI-01, UI-02, UI-03, UI-04, UI-05 | Phase 8 | — |

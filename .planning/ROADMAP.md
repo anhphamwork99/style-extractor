@@ -97,13 +97,15 @@
 
 **Requirements**: TYP-01, TYP-02, TYP-03, TYP-04, TYP-05
 
+**Status**: ✅ Complete (2026-02-07)
+
 **Success Criteria**:
-- [ ] Typography tab lists all font styles
-- [ ] Grouped by font-family
-- [ ] Shows: font, size, weight, line-height
-- [ ] Usage count per style
-- [ ] Sample text preview
-- [ ] Click to locate instances on page (scroll + highlight)
+- [x] Typography tab lists all font styles
+- [x] Grouped by font-family
+- [x] Shows: font, size, weight, line-height
+- [x] Usage count per style
+- [x] Sample text preview
+- [x] Click to locate instances on page (scroll + highlight)
 
 **Approach**: Query text elements, extract font properties, group by unique combinations
 
