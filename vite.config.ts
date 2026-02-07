@@ -2,8 +2,12 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { crx } from '@crxjs/vite-plugin'
 import manifest from './src/manifest'
-import { copyFileSync, mkdirSync, existsSync } from 'fs'
-import { resolve, dirname } from 'path'
+import { copyFileSync, mkdirSync, existsSync } from 'node:fs'
+import { resolve, dirname } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = dirname(__filename)
 
 // Inline plugin to copy content script CSS to dist
 function copyContentCss(): import('vite').Plugin {

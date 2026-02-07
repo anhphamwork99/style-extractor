@@ -8,7 +8,7 @@
 
 **Milestone**: v1.0 (Full Clone)
 **Phase**: 1 - Project Setup & Extension Foundation
-**Status**: Executing (Plan 04/05 complete)
+**Status**: ✅ Complete (All 5 plans done)
 
 ---
 
@@ -16,7 +16,7 @@
 
 | Phase | Status | Started | Completed |
 |-------|--------|---------|-----------|
-| 1. Project Setup | 🔄 In Progress | 2026-02-07 | — |
+| 1. Project Setup | ✅ Complete | 2026-02-07 | 2026-02-07 |
 | 2. Element Highlighting | ⬜ Not started | — | — |
 | 3. CSS Properties Panel | ⬜ Not started | — | — |
 | 4. Color Palette | ⬜ Not started | — | — |
@@ -71,7 +71,17 @@
 - Placeholders for Phase 4-6 extraction
 - 2 commits: feat(01-04)
 
-**Next Action**: Continue with Plan 05 (Final setup/verification)
+### 2026-02-07 — Plan 05: Wire & Test
+
+- Created `src/shared/storage.ts` — Chrome storage utilities
+- Wired Popup.tsx to messaging (page data, inspect toggle)
+- Added error-banner & page-info CSS styles
+- Created placeholder SVG icon
+- Fixed CRXJS CSS copy issue (inline Vite plugin)
+- Build verified: 0 TS errors, dist complete
+- 5 commits: feat/fix/chore(01-05)
+
+**Phase 1 COMPLETE. Next Action**: Plan Phase 2 — Element Highlighting
 
 ---
 
