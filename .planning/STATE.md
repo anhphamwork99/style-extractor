@@ -8,7 +8,7 @@
 
 **Milestone**: v1.0 (Full Clone)
 **Phase**: 5 - Typography Discovery
-**Status**: 📋 Planned (2 plans ready for execution)
+**Status**: 🔨 In Progress (Plan 01 complete, Plan 02 pending)
 
 ---
 
@@ -20,7 +20,7 @@
 | 2. Element Highlighting | ✅ Complete | 2026-02-07 | 2026-02-07 |
 | 3. CSS Properties Panel | ✅ Complete | 2026-02-07 | 2026-02-07 |
 | 4. Color Palette | ✅ Complete | 2026-02-07 | 2026-02-07 |
-| 5. Typography Discovery | 📋 Planned | 2026-02-07 | — |
+| 5. Typography Discovery | 🔨 In Progress | 2026-02-07 | — |
 | 6. Asset Extraction | ⬜ Not started | — | — |
 | 7. Accessibility Tools | ⬜ Not started | — | — |
 | 8. UI Polish & Advanced | ⬜ Not started | — | — |
@@ -210,7 +210,27 @@
 - Plan checker verified: all 5 requirements (TYP-01 to TYP-05) covered, no blockers
 - Plans ready for execution
 
-**Next Action**: `/gsd:execute-phase 5`
+### 2026-02-07 — Phase 5, Plan 01: Typography Extraction Engine
+
+- Added `LOCATE_TYPOGRAPHY` to `MessageAction` type union
+- Created 4 new interfaces in `types.ts`:
+  - `ExtractedTypography` (fontFamily, fontSize, fontWeight, lineHeight, letterSpacing, colorHex, sample, count, key)
+  - `FontGroup` (fontFamily, styles, totalCount)
+  - `TypographyData` (styles, groups, totalElements)
+  - `LocateTypographyRequest` (key)
+- Created `src/content/typography-extractor.ts` — `TypographyExtractor` class:
+  - `extract()` — scans text elements, deduplicates by family+size+weight, sorts by frequency, groups by family
+  - `locateByKey()` — finds elements by key, scrolls to first, highlights all with 2s outline
+  - Reuses `parseColor`/`rgbaToHex` from color-utils.ts
+  - Text selector from teardown: `h1,h2,h3,h4,h5,h6,p,span,a,li,td,th,label,button,input`
+- Wired into `content.ts`:
+  - Replaced `EXTRACT_TYPOGRAPHY` stub with real `typographyExtractor.extract()`
+  - Added `LOCATE_TYPOGRAPHY` handler with `locateByKey()`
+- Existing `TypographyProperties` (Phase 3) untouched
+- Build verified: 0 TS errors, 45 modules, 10 output files
+- 3 commits: `feat(05-01)` for each task
+
+**Plan 01 COMPLETE. Next Action**: Execute Plan 02 — Typography UI Components
 
 ---
 
