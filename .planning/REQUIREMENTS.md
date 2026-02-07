@@ -18,12 +18,12 @@
 
 ### Colors (COL)
 
-- [ ] **COL-01**: Page-wide color extraction từ all elements
-- [ ] **COL-02**: Group colors by usage type (typography, background, border)
-- [ ] **COL-03**: Display color swatches với hex value
-- [ ] **COL-04**: Click to copy (hex, rgb, hsl formats)
-- [ ] **COL-05**: Color count và sort by frequency
-- [ ] **COL-06**: Semantic color grouping
+- [x] **COL-01**: Page-wide color extraction từ all elements ✅
+- [x] **COL-02**: Group colors by usage type (typography, background, border) ✅
+- [x] **COL-03**: Display color swatches với hex value ✅
+- [x] **COL-04**: Click to copy (hex, rgb, hsl formats) ✅
+- [x] **COL-05**: Color count và sort by frequency ✅
+- [x] **COL-06**: Semantic color grouping ✅
 
 ### Typography (TYP)
 
@@ -90,7 +90,7 @@
 | TECH-01, TECH-02, TECH-03, TECH-04 | Phase 1 | ✅ Done |
 | INS-01, INS-02, INS-07 | Phase 2 | ✅ Done |
 | INS-03, INS-04, INS-05, INS-06 | Phase 3 | ✅ Done |
-| COL-01, COL-02, COL-03, COL-04, COL-05, COL-06 | Phase 4 | — |
+| COL-01, COL-02, COL-03, COL-04, COL-05, COL-06 | Phase 4 | ✅ Done |
 | TYP-01, TYP-02, TYP-03, TYP-04, TYP-05 | Phase 5 | — |
 | AST-01, AST-02, AST-03, AST-04, AST-05, AST-06 | Phase 6 | — |
 | ACC-01, ACC-02, ACC-03 | Phase 7 | — |

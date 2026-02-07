@@ -79,13 +79,13 @@
 **Requirements**: COL-01, COL-02, COL-03, COL-04, COL-05, COL-06
 
 **Success Criteria**:
-- [ ] Colors tab shows all unique colors
-- [ ] Colors grouped: Typography, Background, Border
-- [ ] Color swatches with hex display
-- [ ] Click swatch → copy hex
-- [ ] Long press/right click → choose format (rgb, hsl)
-- [ ] Sorted by frequency (most used first)
-- [ ] Semantic grouping (similar colors together)
+- [x] Colors tab shows all unique colors
+- [x] Colors grouped: Typography, Background, Border
+- [x] Color swatches with hex display
+- [x] Click swatch → copy hex
+- [x] Long press/right click → choose format (rgb, hsl)
+- [x] Sorted by frequency (most used first)
+- [x] Semantic grouping (similar colors together)
 
 **Approach**: Scan all elements, extract color properties, deduplicate
 
