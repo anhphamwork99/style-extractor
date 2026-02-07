@@ -19,7 +19,7 @@ export interface ExtensionResponse<T = unknown> {
     error?: string
 }
 
-// Element inspection types
+// Element inspection types — expanded for Phase 2
 export interface InspectedElement {
     tagName: string
     id: string | null
@@ -27,8 +27,19 @@ export interface InspectedElement {
     dimensions: {
         width: number
         height: number
+        top: number
+        left: number
     }
-    // Full properties added in Phase 3
+    computedStyles: {
+        fontFamily: string
+        fontSize: string
+        fontWeight: string
+        color: string
+        backgroundColor: string
+        display: string
+        position: string
+    }
+    // Full properties expanded in Phase 3
 }
 
 // Page data types
