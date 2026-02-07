@@ -8,13 +8,13 @@
 
 ### Inspector (INS)
 
-- [ ] **INS-01**: Hover highlight với overlay + tooltip (element tag, class, dimensions)
-- [ ] **INS-02**: Click element để xem full CSS properties
+- [x] **INS-01**: Hover highlight với overlay + tooltip (element tag, class, dimensions) ✅
+- [x] **INS-02**: Click element để xem full CSS properties ✅
 - [ ] **INS-03**: Properties panel với sections: Layout, Typography, Background, Border, Effects
 - [ ] **INS-04**: Box model visualization (padding, margin)
 - [ ] **INS-05**: Copy individual CSS property values
 - [ ] **INS-06**: CSS Variables detection và display
-- [ ] **INS-07**: ESC key để exit inspect mode
+- [x] **INS-07**: ESC key để exit inspect mode ✅
 
 ### Colors (COL)
 
@@ -88,7 +88,7 @@
 | REQ | Phase | Status |
 |-----|-------|--------|
 | TECH-01, TECH-02, TECH-03, TECH-04 | Phase 1 | ✅ Done |
-| INS-01, INS-02, INS-07 | Phase 2 | — |
+| INS-01, INS-02, INS-07 | Phase 2 | ✅ Done |
 | INS-03, INS-04, INS-05, INS-06 | Phase 3 | — |
 | COL-01, COL-02, COL-03, COL-04, COL-05, COL-06 | Phase 4 | — |
 | TYP-01, TYP-02, TYP-03, TYP-04, TYP-05 | Phase 5 | — |

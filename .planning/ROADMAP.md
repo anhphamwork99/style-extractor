@@ -37,13 +37,15 @@
 
 **Requirements**: INS-01, INS-02, INS-07
 
+**Status**: ✅ Complete (2026-02-07)
+
 **Success Criteria**:
-- [ ] Toggle inspect mode from popup
-- [ ] Hovering shows blue overlay on element
-- [ ] Tooltip shows: tag name, class, dimensions
-- [ ] Clicking element sends data to popup
-- [ ] ESC exits inspect mode
-- [ ] Cursor changes to crosshair in inspect mode
+- [x] Toggle inspect mode from popup
+- [x] Hovering shows blue overlay on element
+- [x] Tooltip shows: tag name, class, dimensions
+- [x] Clicking element sends data to popup
+- [x] ESC exits inspect mode
+- [x] Cursor changes to crosshair in inspect mode
 
 **Approach**: Content script với fixed overlay div, getBoundingClientRect()
 
