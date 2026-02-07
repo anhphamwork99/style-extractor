@@ -6,6 +6,38 @@ import type { ExtensionMessage } from '../shared/types'
 chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true })
     .catch((error) => console.error('[Style Extractor] Side panel setup error:', error))
 
+// ── Tab change detection ──
+// Notify popup/sidepanel when active tab changes
+chrome.tabs.onActivated.addListener((activeInfo) => {
+    chrome.runtime.sendMessage({
+        action: 'TAB_CHANGED',
+        data: { tabId: activeInfo.tabId }
+    } satisfies ExtensionMessage).catch(() => {
+        // Ignore errors when no popup/sidepanel is listening
+    })
+})
+
+// ── Port-based cleanup detection ──
+// When popup/sidepanel connects, forward to content script for cleanup tracking
+chrome.runtime.onConnect.addListener((port) => {
+    if (port.name === 'panel') {
+        port.onDisconnect.addListener(async () => {
+            // Panel closed — tell content script to cleanup inspect mode
+            try {
+                const [tab] = await chrome.tabs.query({ active: true, currentWindow: true })
+                if (tab?.id) {
+                    await chrome.tabs.sendMessage(tab.id, {
+                        action: 'TOGGLE_INSPECT',
+                        data: { forceDisable: true }
+                    } satisfies ExtensionMessage)
+                }
+            } catch {
+                // Content script may not be available — that's OK
+            }
+        })
+    }
+})
+
 // Listen for messages from popup AND content script
 chrome.runtime.onMessage.addListener((message: ExtensionMessage, sender, sendResponse) => {
     handleMessage(message, sender).then(sendResponse)

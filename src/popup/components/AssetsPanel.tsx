@@ -1,30 +1,16 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import type { AssetData, AssetType } from '../../shared/types'
-import { sendToContentScript } from '../../shared/messaging'
 import { AssetCard } from './AssetCard'
 
 type FilterType = 'all' | AssetType
 
-export function AssetsPanel() {
-    const [data, setData] = useState<AssetData | null>(null)
-    const [loading, setLoading] = useState(true)
+interface AssetsPanelProps {
+    data: AssetData | null
+    loading: boolean
+}
+
+export function AssetsPanel({ data, loading }: AssetsPanelProps) {
     const [filter, setFilter] = useState<FilterType>('all')
-
-    useEffect(() => {
-        loadAssets()
-    }, [])
-
-    const loadAssets = async () => {
-        setLoading(true)
-        const response = await sendToContentScript<AssetData>({
-            action: 'EXTRACT_ASSETS',
-        })
-
-        if (response.success && response.data) {
-            setData(response.data)
-        }
-        setLoading(false)
-    }
 
     if (loading) {
         return (

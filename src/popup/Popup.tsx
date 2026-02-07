@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { sendToContentScript } from '../shared/messaging'
-import type { PageData, InspectedElement, ExtensionMessage } from '../shared/types'
+import type { PageData, InspectedElement, ExtensionMessage, ColorPaletteData, TypographyData, AssetData } from '../shared/types'
 import { PropertiesPanel } from './components/PropertiesPanel'
 import { ColorPalette } from './components/ColorPalette'
 import { TypographyPanel } from './components/TypographyPanel'
@@ -24,6 +24,16 @@ export function Popup() {
     const [selectedElement, setSelectedElement] = useState<InspectedElement | null>(null)
     const [error, setError] = useState<string | null>(null)
 
+    // Lifted data state — auto-scanned on mount
+    const [colorData, setColorData] = useState<ColorPaletteData | null>(null)
+    const [typographyData, setTypographyData] = useState<TypographyData | null>(null)
+    const [assetData, setAssetData] = useState<AssetData | null>(null)
+    const [scanning, setScanning] = useState(true)
+
+    // Tab switch / paused state
+    const [originalTabId, setOriginalTabId] = useState<number | null>(null)
+    const [isPaused, setIsPaused] = useState(false)
+
     const tabs: { id: TabType; label: string }[] = [
         { id: 'overview', label: 'Overview' },
         { id: 'colors', label: 'Colors' },
@@ -32,10 +42,42 @@ export function Popup() {
         { id: 'settings', label: '⚙️' },
     ]
 
-    // Load page data on mount
+    // Auto-scan all data + load page data on mount
     useEffect(() => {
-        loadPageData()
+        initializeExtension()
     }, [])
+
+    const initializeExtension = async () => {
+        // Store original tab ID for tab switch detection
+        const [tab] = await chrome.tabs.query({ active: true, currentWindow: true })
+        if (tab?.id) {
+            setOriginalTabId(tab.id)
+        }
+
+        // Load page data + scan all extraction data in parallel
+        await Promise.all([
+            loadPageData(),
+            scanAllData(),
+        ])
+    }
+
+    const scanAllData = async () => {
+        setScanning(true)
+        try {
+            const [colorsRes, typographyRes, assetsRes] = await Promise.all([
+                sendToContentScript<ColorPaletteData>({ action: 'EXTRACT_COLORS' }),
+                sendToContentScript<TypographyData>({ action: 'EXTRACT_TYPOGRAPHY' }),
+                sendToContentScript<AssetData>({ action: 'EXTRACT_ASSETS' }),
+            ])
+
+            if (colorsRes.success && colorsRes.data) setColorData(colorsRes.data)
+            if (typographyRes.success && typographyRes.data) setTypographyData(typographyRes.data)
+            if (assetsRes.success && assetsRes.data) setAssetData(assetsRes.data)
+        } catch (err) {
+            console.error('[Popup] Auto-scan failed:', err)
+        }
+        setScanning(false)
+    }
 
     // Listen for messages from content script (via background)
     useEffect(() => {
@@ -49,10 +91,34 @@ export function Popup() {
                     setInspectMode(false)
                 }
             }
+            // Tab switch detection
+            if (message.action === 'TAB_CHANGED' && message.data) {
+                const { tabId } = message.data as { tabId: number }
+                if (originalTabId !== null && tabId !== originalTabId) {
+                    setIsPaused(true)
+                    // Disable inspect mode if active (per CONTEXT decision)
+                    if (inspectMode) {
+                        setInspectMode(false)
+                    }
+                } else if (tabId === originalTabId) {
+                    setIsPaused(false)
+                    // Do NOT auto-restore inspect mode (per CONTEXT decision)
+                }
+            }
         }
 
         chrome.runtime.onMessage.addListener(listener)
         return () => chrome.runtime.onMessage.removeListener(listener)
+    }, [originalTabId, inspectMode])
+
+    // Connect port for cleanup detection
+    useEffect(() => {
+        const port = chrome.runtime.connect({ name: 'panel' })
+
+        // Port disconnect cleanup is handled by service-worker + content script
+        return () => {
+            port.disconnect()
+        }
     }, [])
 
     const loadPageData = async () => {
@@ -84,6 +150,16 @@ export function Popup() {
 
     return (
         <div className={`app ${isPanelMode ? 'app--side-panel' : 'app--popup'}`}>
+            {/* Paused overlay */}
+            {isPaused && (
+                <div className="paused-overlay">
+                    <div className="paused-content">
+                        <p className="paused-title">Paused</p>
+                        <p className="paused-message">Switch to the original tab to continue inspecting</p>
+                    </div>
+                </div>
+            )}
+
             <header className="header">
                 <div className="header-title">
                     <span className="logo">Style Extractor</span>
@@ -94,6 +170,7 @@ export function Popup() {
                         className={`btn-icon ${inspectMode ? 'active' : ''}`}
                         onClick={handleInspectToggle}
                         title="Toggle Inspect Mode"
+                        disabled={isPaused}
                     >
                         🔍
                     </button>
@@ -144,11 +221,17 @@ export function Popup() {
                     </div>
                 )}
 
-                {activeTab === 'colors' && <ColorPalette colorFormat={preferences.colorFormat} />}
+                {activeTab === 'colors' && (
+                    <ColorPalette data={colorData} loading={scanning} colorFormat={preferences.colorFormat} />
+                )}
 
-                {activeTab === 'typography' && <TypographyPanel />}
+                {activeTab === 'typography' && (
+                    <TypographyPanel data={typographyData} loading={scanning} />
+                )}
 
-                {activeTab === 'assets' && <AssetsPanel />}
+                {activeTab === 'assets' && (
+                    <AssetsPanel data={assetData} loading={scanning} />
+                )}
 
                 {activeTab === 'settings' && (
                     <SettingsPanel

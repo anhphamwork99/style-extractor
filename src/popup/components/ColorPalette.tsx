@@ -1,35 +1,18 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import type { ColorPaletteData } from '../../shared/types'
-import { sendToContentScript } from '../../shared/messaging'
 import { ColorGroupPanel } from './ColorGroupPanel'
 import { ColorSwatch } from './ColorSwatch'
 
 type ViewMode = 'grouped' | 'all'
 
 interface ColorPaletteProps {
+    data: ColorPaletteData | null
+    loading: boolean
     colorFormat?: 'hex' | 'rgb' | 'hsl'
 }
 
-export function ColorPalette({ colorFormat = 'hex' }: ColorPaletteProps) {
-    const [data, setData] = useState<ColorPaletteData | null>(null)
-    const [loading, setLoading] = useState(true)
+export function ColorPalette({ data, loading, colorFormat = 'hex' }: ColorPaletteProps) {
     const [viewMode, setViewMode] = useState<ViewMode>('grouped')
-
-    useEffect(() => {
-        loadColors()
-    }, [])
-
-    const loadColors = async () => {
-        setLoading(true)
-        const response = await sendToContentScript<ColorPaletteData>({
-            action: 'EXTRACT_COLORS',
-        })
-
-        if (response.success && response.data) {
-            setData(response.data)
-        }
-        setLoading(false)
-    }
 
     if (loading) {
         return (

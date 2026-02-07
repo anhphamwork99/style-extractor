@@ -8,6 +8,7 @@ export type MessageAction =
     | 'LOCATE_TYPOGRAPHY'
     | 'EXTRACT_ASSETS'
     | 'ELEMENT_SELECTED'
+    | 'TAB_CHANGED'
 
 export interface ExtensionMessage {
     action: MessageAction

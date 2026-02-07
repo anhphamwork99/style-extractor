@@ -1,31 +1,22 @@
 import { useState, useEffect } from 'react'
 import type { TypographyData } from '../../shared/types'
-import { sendToContentScript } from '../../shared/messaging'
 import { FontCard } from './FontCard'
 
-export function TypographyPanel() {
-    const [data, setData] = useState<TypographyData | null>(null)
-    const [loading, setLoading] = useState(true)
+interface TypographyPanelProps {
+    data: TypographyData | null
+    loading: boolean
+}
+
+export function TypographyPanel({ data, loading }: TypographyPanelProps) {
     const [expandedGroups, setExpandedGroups] = useState<Set<string>>(new Set())
 
+    // Auto-expand all groups when data arrives
     useEffect(() => {
-        loadTypography()
-    }, [])
-
-    const loadTypography = async () => {
-        setLoading(true)
-        const response = await sendToContentScript<TypographyData>({
-            action: 'EXTRACT_TYPOGRAPHY',
-        })
-
-        if (response.success && response.data) {
-            setData(response.data)
-            // Auto-expand all groups initially
-            const allFamilies = new Set(response.data.groups.map(g => g.fontFamily))
+        if (data) {
+            const allFamilies = new Set(data.groups.map(g => g.fontFamily))
             setExpandedGroups(allFamilies)
         }
-        setLoading(false)
-    }
+    }, [data])
 
     const toggleGroup = (fontFamily: string) => {
         setExpandedGroups(prev => {

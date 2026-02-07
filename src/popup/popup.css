@@ -1407,3 +1407,42 @@ body {
 .settings-format-btn.active .settings-format-example {
   color: var(--accent-light);
 }
+
+/* ═══════════════════════════════════════════════════
+   Paused Overlay (Tab Switch Detection)
+   ═══════════════════════════════════════════════════ */
+
+.paused-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--bg-overlay);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  animation: fadeIn 0.2s ease;
+}
+
+.paused-content {
+  text-align: center;
+  padding: 24px;
+}
+
+.paused-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-heading);
+  margin-bottom: 8px;
+}
+
+.paused-message {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.btn-icon:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

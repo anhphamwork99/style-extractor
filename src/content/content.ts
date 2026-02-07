@@ -46,26 +46,35 @@ class CSSBuilderContent {
         const { action } = message
 
         switch (action) {
-            case 'TOGGLE_INSPECT':
+            case 'TOGGLE_INSPECT': {
+                const toggleData = message.data as { forceDisable?: boolean } | undefined
+                if (toggleData?.forceDisable) {
+                    // Force disable from service worker (panel closed)
+                    if (this.isActive) {
+                        this.isActive = false
+                        this.disableInspect()
+                    }
+                    return { success: true, isActive: false }
+                }
                 return this.toggleInspectMode()
+            }
 
             case 'GET_PAGE_DATA':
                 return this.getPageData()
 
             case 'EXTRACT_COLORS':
-                return { success: true, data: this.colorExtractor.extract() }
+                return this.colorExtractor.extract()
 
             case 'EXTRACT_TYPOGRAPHY':
-                return { success: true, data: this.typographyExtractor.extract() }
+                return this.typographyExtractor.extract()
 
             case 'LOCATE_TYPOGRAPHY': {
                 const request = message.data as LocateTypographyRequest
-                const result = this.typographyExtractor.locateByKey(request.key)
-                return { success: true, data: result }
+                return this.typographyExtractor.locateByKey(request.key)
             }
 
             case 'EXTRACT_ASSETS':
-                return { success: true, data: this.assetExtractor.extract() }
+                return this.assetExtractor.extract()
 
             default:
                 return { success: false, error: 'Unknown action' }
