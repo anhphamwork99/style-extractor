@@ -9,6 +9,9 @@ import { AssetsPanel } from './components/AssetsPanel'
 type TabType = 'overview' | 'colors' | 'typography' | 'assets'
 
 export function Popup() {
+    // Detect panel mode (set by sidepanel-main.tsx)
+    const isPanelMode = document.documentElement.getAttribute('data-panel-mode') === 'side'
+
     const [activeTab, setActiveTab] = useState<TabType>('overview')
     const [inspectMode, setInspectMode] = useState(false)
     const [pageData, setPageData] = useState<PageData | null>(null)
@@ -73,7 +76,7 @@ export function Popup() {
     }
 
     return (
-        <div className="app">
+        <div className={`app ${isPanelMode ? 'app--side-panel' : 'app--popup'}`}>
             <header className="header">
                 <div className="header-title">
                     <span className="logo">CSS Builder</span>

@@ -1,5 +1,11 @@
 import type { ExtensionMessage } from '../shared/types'
 
+// ── Side Panel: Open on action click (default behavior) ──
+// When user clicks the extension icon, open side panel instead of popup
+// The popup will still work if opened explicitly
+chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true })
+    .catch((error) => console.error('[CSS Builder] Side panel setup error:', error))
+
 // Listen for messages from popup AND content script
 chrome.runtime.onMessage.addListener((message: ExtensionMessage, sender, sendResponse) => {
     handleMessage(message, sender).then(sendResponse)

@@ -175,6 +175,21 @@ body {
   color: var(--text-primary);
 }
 
+/* ── Side Panel Layout Adaptation ── */
+[data-panel-mode="side"] body {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.app--side-panel {
+  height: 100vh;
+}
+
+.app--side-panel .content {
+  flex: 1;
+  overflow-y: auto;
+}
+
 .app {
   display: flex;
   flex-direction: column;
