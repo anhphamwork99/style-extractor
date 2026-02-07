@@ -9,6 +9,7 @@ export type MessageAction =
     | 'EXTRACT_ASSETS'
     | 'ELEMENT_SELECTED'
     | 'TAB_CHANGED'
+    | 'PING'
 
 export interface ExtensionMessage {
     action: MessageAction

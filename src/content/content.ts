@@ -76,6 +76,9 @@ class CSSBuilderContent {
             case 'EXTRACT_ASSETS':
                 return this.assetExtractor.extract()
 
+            case 'PING':
+                return { success: true }
+
             default:
                 return { success: false, error: 'Unknown action' }
         }

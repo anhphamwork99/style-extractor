@@ -29,7 +29,7 @@ export default defineManifest({
         },
     ],
 
-    permissions: ['activeTab', 'storage', 'sidePanel'],
+    permissions: ['activeTab', 'storage', 'sidePanel', 'scripting'],
 
     host_permissions: ['<all_urls>'],
 })

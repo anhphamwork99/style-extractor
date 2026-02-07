@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { sendToContentScript } from '../shared/messaging'
+import { sendToContentScript, clearContentScriptCache } from '../shared/messaging'
 import type { PageData, InspectedElement, ExtensionMessage, ColorPaletteData, TypographyData, AssetData } from '../shared/types'
 import { PropertiesPanel } from './components/PropertiesPanel'
 import { ColorPalette } from './components/ColorPalette'
@@ -143,6 +143,9 @@ export function Popup() {
         setInspectMode(false)
         setError(null)
         setIsPaused(false)
+
+        // Clear content script cache so it re-pings the new tab
+        clearContentScriptCache()
 
         // Update original tab to current active tab
         const [tab] = await chrome.tabs.query({ active: true, currentWindow: true })
