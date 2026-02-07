@@ -44,9 +44,9 @@
 
 ### Accessibility (ACC)
 
-- [ ] **ACC-01**: Contrast ratio calculator
-- [ ] **ACC-02**: WCAG AA/AAA compliance check
-- [ ] **ACC-03**: Suggest accessible color alternatives
+- [ ] ~~**ACC-01**: Contrast ratio calculator~~ (skipped)
+- [ ] ~~**ACC-02**: WCAG AA/AAA compliance check~~ (skipped)
+- [ ] ~~**ACC-03**: Suggest accessible color alternatives~~ (skipped)
 
 ### UI/UX (UI)
 
@@ -93,7 +93,7 @@
 | COL-01, COL-02, COL-03, COL-04, COL-05, COL-06 | Phase 4 | ✅ Done |
 | TYP-01, TYP-02, TYP-03, TYP-04, TYP-05 | Phase 5 | ✅ Complete |
 | AST-01, AST-02, AST-03, AST-04, AST-05, AST-06 | Phase 6 | ✅ Complete |
-| ACC-01, ACC-02, ACC-03 | Phase 7 | — |
+| ACC-01, ACC-02, ACC-03 | Phase 7 | ⏭ Skipped |
 | UI-01, UI-02, UI-03, UI-04, UI-05 | Phase 8 | — |
 
 ---

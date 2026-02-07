@@ -138,11 +138,13 @@
 
 **Requirements**: ACC-01, ACC-02, ACC-03
 
+**Status**: ⏭ Skipped (dropped from v1.0 scope)
+
 **Success Criteria**:
-- [ ] Pick two colors → show contrast ratio
-- [ ] Display AA/AAA pass/fail badges
-- [ ] Suggest accessible alternatives if fails
-- [ ] Integrate with element inspector (show contrast for text/background)
+- [ ] ~Pick two colors → show contrast ratio~ (skipped)
+- [ ] ~Display AA/AAA pass/fail badges~ (skipped)
+- [ ] ~Suggest accessible alternatives if fails~ (skipped)
+- [ ] ~Integrate with element inspector~ (skipped)
 
 **Approach**: WCAG luminance formula, color suggestions via hue shift
 
