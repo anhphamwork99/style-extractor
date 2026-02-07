@@ -966,3 +966,206 @@ body {
   opacity: 0.5;
   cursor: not-allowed;
 }
+
+/* ═══════════════════════════════════════
+   Asset Extraction Styles (Phase 6)
+   ═══════════════════════════════════════ */
+
+/* ─── Assets Panel ─────────────────────── */
+
+.assets-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.assets-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0 6px;
+}
+
+.assets-total {
+  font-size: 12px;
+  color: #888;
+}
+
+/* ─── Filter Tabs ──────────────────────── */
+
+.assets-filters {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.asset-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  font-size: 11px;
+  color: #aaa;
+  background: #2d2d44;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.asset-filter-btn:hover {
+  color: #ddd;
+  border-color: #444;
+}
+
+.asset-filter-btn.active {
+  color: #fff;
+  background: #0066ff22;
+  border-color: #0066ff;
+}
+
+.asset-filter-count {
+  font-size: 10px;
+  color: #666;
+  background: #1a1a2e;
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+.asset-filter-btn.active .asset-filter-count {
+  color: #0066ff;
+  background: #0066ff15;
+}
+
+/* ─── Asset Grid ────────────────────────── */
+
+.assets-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+/* ─── Asset Card ────────────────────────── */
+
+.asset-card {
+  position: relative;
+  background: #2d2d44;
+  border: 1px solid #3a3a55;
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.asset-card:hover {
+  border-color: #0066ff;
+  transform: translateY(-1px);
+}
+
+/* ─── Asset Thumbnail ───────────────────── */
+
+.asset-thumbnail {
+  width: 100%;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #1a1a2e;
+  /* Checkerboard pattern for transparency */
+  background-image:
+    linear-gradient(45deg, #222240 25%, transparent 25%),
+    linear-gradient(-45deg, #222240 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #222240 75%),
+    linear-gradient(-45deg, transparent 75%, #222240 75%);
+  background-size: 10px 10px;
+  background-position: 0 0, 0 5px, 5px -5px, -5px 0px;
+}
+
+.asset-thumbnail img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.asset-thumbnail-broken {
+  position: relative;
+}
+
+.asset-thumbnail-broken::after {
+  content: '⚠';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: #666;
+}
+
+/* ─── Asset Info Bar ────────────────────── */
+
+.asset-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 6px;
+  gap: 4px;
+}
+
+.asset-dimensions {
+  font-size: 10px;
+  color: #888;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.asset-type-badge {
+  font-size: 9px;
+  font-weight: 600;
+  padding: 1px 4px;
+  border-radius: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  flex-shrink: 0;
+}
+
+.asset-type-image {
+  color: #4ecdc4;
+  background: #4ecdc415;
+}
+
+.asset-type-svg {
+  color: #ff6b6b;
+  background: #ff6b6b15;
+}
+
+.asset-type-background {
+  color: #ffd93d;
+  background: #ffd93d15;
+}
+
+/* ─── Download Overlay ──────────────────── */
+
+.asset-download-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  pointer-events: none;
+}
+
+.asset-card:hover .asset-download-overlay {
+  opacity: 1;
+}
+
+.asset-download-icon {
+  font-size: 20px;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
