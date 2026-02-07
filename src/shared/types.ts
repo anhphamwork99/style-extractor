@@ -5,6 +5,7 @@ export type MessageAction =
     | 'INSPECT_ELEMENT'
     | 'EXTRACT_COLORS'
     | 'EXTRACT_TYPOGRAPHY'
+    | 'LOCATE_TYPOGRAPHY'
     | 'EXTRACT_ASSETS'
     | 'ELEMENT_SELECTED'
 
@@ -206,4 +207,56 @@ export interface ColorPaletteData {
     groups: ColorGroup[]
     /** Total elements scanned */
     totalElements: number
+}
+
+// ═══════════════════════════════════════
+// Typography Discovery Types (Phase 5)
+// ═══════════════════════════════════════
+
+export interface ExtractedTypography {
+    /** Cleaned font-family — first family only, quotes stripped */
+    fontFamily: string
+    /** Full font-family stack as declared */
+    fontFamilyFull: string
+    /** Font size (e.g., "16px") */
+    fontSize: string
+    /** Font weight (e.g., "400", "700") */
+    fontWeight: string
+    /** Line height (e.g., "24px", "normal") */
+    lineHeight: string
+    /** Letter spacing (e.g., "0px", "normal") */
+    letterSpacing: string
+    /** Text color as hex */
+    colorHex: string
+    /** Text color as raw computed value */
+    colorRaw: string
+    /** Sample text from first matching element (max 80 chars) */
+    sample: string
+    /** Number of elements using this exact style combination */
+    count: number
+    /** Deduplication key: fontFamily|fontSize|fontWeight */
+    key: string
+}
+
+export interface FontGroup {
+    /** Cleaned font-family name */
+    fontFamily: string
+    /** All typography styles using this font family */
+    styles: ExtractedTypography[]
+    /** Total element count across all styles in this group */
+    totalCount: number
+}
+
+export interface TypographyData {
+    /** All unique typography styles found */
+    styles: ExtractedTypography[]
+    /** Styles grouped by font-family */
+    groups: FontGroup[]
+    /** Total text elements scanned */
+    totalElements: number
+}
+
+export interface LocateTypographyRequest {
+    /** The deduplication key of the typography style to locate */
+    key: string
 }
