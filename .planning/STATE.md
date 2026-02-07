@@ -7,8 +7,8 @@
 ## Current State
 
 **Milestone**: v1.0 (Full Clone)
-**Phase**: 4 - Color Palette
-**Status**: ✅ Complete (all 2 plans executed)
+**Phase**: 5 - Typography Discovery
+**Status**: 📋 Planned (2 plans ready for execution)
 
 ---
 
@@ -20,7 +20,7 @@
 | 2. Element Highlighting | ✅ Complete | 2026-02-07 | 2026-02-07 |
 | 3. CSS Properties Panel | ✅ Complete | 2026-02-07 | 2026-02-07 |
 | 4. Color Palette | ✅ Complete | 2026-02-07 | 2026-02-07 |
-| 5. Typography Discovery | ⬜ Not started | — | — |
+| 5. Typography Discovery | 📋 Planned | 2026-02-07 | — |
 | 6. Asset Extraction | ⬜ Not started | — | — |
 | 7. Accessibility Tools | ⬜ Not started | — | — |
 | 8. UI Polish & Advanced | ⬜ Not started | — | — |
@@ -193,6 +193,23 @@
 - 6 commits: `feat/chore(04-02)` for each task
 
 **Phase 4 COMPLETE. All 2 plans executed (Wave 1: Plan 01, Wave 2: Plan 02)**
+**Next Action**: `/gsd:execute-phase 5`
+
+### 2026-02-07 — Phase 5 Planning: Typography Discovery
+
+- Created 2 execution plans for Phase 5
+- Plan 01 (Wave 1): Typography extraction engine
+  - Add ExtractedTypography, FontGroup, TypographyData, LocateTypographyRequest types to types.ts
+  - Add LOCATE_TYPOGRAPHY message action
+  - Create TypographyExtractor class (extract + locateByKey + groupByFamily)
+  - Wire into content.ts (replace EXTRACT_TYPOGRAPHY stub + add LOCATE_TYPOGRAPHY handler)
+- Plan 02 (Wave 2, depends on 01): Typography UI components
+  - Create FontCard component (sample preview, click-to-copy props, locate button)
+  - Create TypographyPanel container (grouped display, loading/empty states)
+  - Wire into Popup.tsx, add CSS styles
+- Plan checker verified: all 5 requirements (TYP-01 to TYP-05) covered, no blockers
+- Plans ready for execution
+
 **Next Action**: `/gsd:execute-phase 5`
 
 ---
