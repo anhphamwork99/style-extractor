@@ -117,14 +117,16 @@
 
 **Requirements**: AST-01, AST-02, AST-03, AST-04, AST-05, AST-06
 
+**Status**: ✅ Complete (2026-02-07)
+
 **Success Criteria**:
-- [ ] Assets tab shows grid of thumbnails
-- [ ] Images from `<img>` elements
-- [ ] Inline SVGs extracted
-- [ ] Background images detected
-- [ ] Click thumbnail → download
-- [ ] Dimensions shown for each
-- [ ] Filter by type (image, svg, background)
+- [x] Assets tab shows grid of thumbnails
+- [x] Images from `<img>` elements
+- [x] Inline SVGs extracted
+- [x] Background images detected
+- [x] Click thumbnail → download
+- [x] Dimensions shown for each
+- [x] Filter by type (image, svg, background)
 
 **Approach**: Query selectors, extract src/content, blob download
 

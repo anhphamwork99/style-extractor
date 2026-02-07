@@ -35,12 +35,12 @@
 
 ### Assets (AST)
 
-- [ ] **AST-01**: Extract all `<img>` elements
-- [ ] **AST-02**: Extract inline SVGs
-- [ ] **AST-03**: Extract background images
-- [ ] **AST-04**: Display thumbnails in grid
-- [ ] **AST-05**: Click to download individual asset
-- [ ] **AST-06**: Show dimensions for each asset
+- [x] **AST-01**: Extract all `<img>` elements
+- [x] **AST-02**: Extract inline SVGs
+- [x] **AST-03**: Extract background images
+- [x] **AST-04**: Display thumbnails in grid
+- [x] **AST-05**: Click to download individual asset
+- [x] **AST-06**: Show dimensions for each asset
 
 ### Accessibility (ACC)
 
@@ -92,7 +92,7 @@
 | INS-03, INS-04, INS-05, INS-06 | Phase 3 | ✅ Done |
 | COL-01, COL-02, COL-03, COL-04, COL-05, COL-06 | Phase 4 | ✅ Done |
 | TYP-01, TYP-02, TYP-03, TYP-04, TYP-05 | Phase 5 | ✅ Complete |
-| AST-01, AST-02, AST-03, AST-04, AST-05, AST-06 | Phase 6 | — |
+| AST-01, AST-02, AST-03, AST-04, AST-05, AST-06 | Phase 6 | ✅ Complete |
 | ACC-01, ACC-02, ACC-03 | Phase 7 | — |
 | UI-01, UI-02, UI-03, UI-04, UI-05 | Phase 8 | — |
 
