@@ -5,8 +5,6 @@ import { getPreferences, setPreferences } from '../../shared/storage'
 export function usePreferences() {
     const [preferences, setPrefsState] = useState<UserPreferences>({
         colorFormat: 'hex',
-        typographyUnit: 'px',
-        darkMode: true,
     })
     const [isLoaded, setIsLoaded] = useState(false)
 

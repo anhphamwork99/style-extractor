@@ -127,22 +127,6 @@ export function Popup() {
                             <PropertiesPanel element={selectedElement} />
                         )}
 
-                        {/* Stats */}
-                        <div className="overview-stats">
-                            <div className="stat">
-                                <span className="stat-value">{pageData?.colorCount ?? '—'}</span>
-                                <span className="stat-label">Colors</span>
-                            </div>
-                            <div className="stat">
-                                <span className="stat-value">{pageData?.fontCount ?? '—'}</span>
-                                <span className="stat-label">Fonts</span>
-                            </div>
-                            <div className="stat">
-                                <span className="stat-value">{pageData?.assetCount ?? '—'}</span>
-                                <span className="stat-label">Assets</span>
-                            </div>
-                        </div>
-
                         {pageData && (
                             <div className="page-info">
                                 <p className="page-title">{pageData.title}</p>

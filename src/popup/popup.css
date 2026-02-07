@@ -292,33 +292,7 @@ body {
   }
 }
 
-.overview-stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin-bottom: 16px;
-}
 
-.stat {
-  text-align: center;
-  padding: 16px 8px;
-  background: var(--bg-surface);
-  border-radius: 8px;
-}
-
-.stat-value {
-  display: block;
-  font-size: 24px;
-  font-weight: 600;
-  color: var(--text-heading);
-}
-
-.stat-label {
-  display: block;
-  font-size: 11px;
-  color: var(--text-muted);
-  margin-top: 4px;
-}
 
 .placeholder {
   text-align: center;

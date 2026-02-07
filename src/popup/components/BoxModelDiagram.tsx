@@ -7,7 +7,7 @@ interface BoxModelDiagramProps {
 }
 
 function formatPx(val: string): string {
-    return val.replace('px', '').replace('0', '0')
+    return val.replace('px', '')
 }
 
 export function BoxModelDiagram({ boxModel, width, height }: BoxModelDiagramProps) {

@@ -150,25 +150,12 @@ export interface InspectedElement {
     border: BorderProperties
     effects: EffectsProperties
     cssVariables: CSSVariable[]
-    // Keep for backward compat until popup is updated
-    computedStyles: {
-        fontFamily: string
-        fontSize: string
-        fontWeight: string
-        color: string
-        backgroundColor: string
-        display: string
-        position: string
-    }
 }
 
 // Page data types
 export interface PageData {
     url: string
     title: string
-    colorCount?: number
-    fontCount?: number
-    assetCount?: number
 }
 
 // ═══════════════════════════════════════

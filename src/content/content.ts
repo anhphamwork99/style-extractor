@@ -276,16 +276,6 @@ class CSSBuilderContent {
                 visibility: cs.visibility,
             },
             cssVariables: this.extractCSSVariables(element),
-            // Keep backward compat
-            computedStyles: {
-                fontFamily: cs.fontFamily,
-                fontSize: cs.fontSize,
-                fontWeight: cs.fontWeight,
-                color: cs.color,
-                backgroundColor: cs.backgroundColor,
-                display: cs.display,
-                position: cs.position,
-            },
         }
     }
 
@@ -341,9 +331,6 @@ class CSSBuilderContent {
         return {
             url: window.location.href,
             title: document.title,
-            colorCount: 0,
-            fontCount: 0,
-            assetCount: 0,
         }
     }
 }

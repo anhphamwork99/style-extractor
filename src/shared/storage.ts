@@ -1,13 +1,9 @@
 export interface UserPreferences {
     colorFormat: 'hex' | 'rgb' | 'hsl'
-    typographyUnit: 'px' | 'rem' | 'em'
-    darkMode: boolean
 }
 
 const DEFAULT_PREFERENCES: UserPreferences = {
     colorFormat: 'hex',
-    typographyUnit: 'px',
-    darkMode: true,
 }
 
 export async function getPreferences(): Promise<UserPreferences> {
