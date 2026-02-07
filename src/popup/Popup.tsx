@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { sendToContentScript } from '../shared/messaging'
-import type { PageData } from '../shared/types'
+import type { PageData, InspectedElement, ExtensionMessage } from '../shared/types'
 
 type TabType = 'overview' | 'colors' | 'typography' | 'assets'
 
@@ -8,6 +8,7 @@ export function Popup() {
     const [activeTab, setActiveTab] = useState<TabType>('overview')
     const [inspectMode, setInspectMode] = useState(false)
     const [pageData, setPageData] = useState<PageData | null>(null)
+    const [selectedElement, setSelectedElement] = useState<InspectedElement | null>(null)
     const [error, setError] = useState<string | null>(null)
 
     const tabs: { id: TabType; label: string }[] = [
@@ -20,6 +21,24 @@ export function Popup() {
     // Load page data on mount
     useEffect(() => {
         loadPageData()
+    }, [])
+
+    // Listen for messages from content script (via background)
+    useEffect(() => {
+        const listener = (message: ExtensionMessage) => {
+            if (message.action === 'ELEMENT_SELECTED') {
+                setSelectedElement(message.data as InspectedElement)
+            }
+            if (message.action === 'TOGGLE_INSPECT' && message.data) {
+                const data = message.data as { isActive: boolean; source?: string }
+                if (data.source === 'esc') {
+                    setInspectMode(false)
+                }
+            }
+        }
+
+        chrome.runtime.onMessage.addListener(listener)
+        return () => chrome.runtime.onMessage.removeListener(listener)
     }, [])
 
     const loadPageData = async () => {
@@ -42,6 +61,10 @@ export function Popup() {
 
         if (response.success && response.data) {
             setInspectMode(response.data.isActive)
+            if (!response.data.isActive) {
+                // Clear selected element when disabling inspect
+                setSelectedElement(null)
+            }
         }
     }
 
@@ -84,6 +107,49 @@ export function Popup() {
 
                 {activeTab === 'overview' && (
                     <div className="panel">
+                        {/* Selected element info */}
+                        {selectedElement && (
+                            <div className="selected-element">
+                                <div className="selected-element-header">
+                                    <span className="element-tag">&lt;{selectedElement.tagName}&gt;</span>
+                                    {selectedElement.id && (
+                                        <span className="element-id">#{selectedElement.id}</span>
+                                    )}
+                                    {selectedElement.className && (
+                                        <span className="element-class">.{selectedElement.className.split(' ')[0]}</span>
+                                    )}
+                                    <span className="element-dims">
+                                        {selectedElement.dimensions.width}×{selectedElement.dimensions.height}
+                                    </span>
+                                </div>
+                                <div className="selected-element-styles">
+                                    <div className="style-row">
+                                        <span className="style-label">Font</span>
+                                        <span className="style-value">
+                                            {selectedElement.computedStyles.fontFamily.split(',')[0].replace(/['"]/g, '')} {selectedElement.computedStyles.fontSize}
+                                        </span>
+                                    </div>
+                                    <div className="style-row">
+                                        <span className="style-label">Color</span>
+                                        <span className="style-value">{selectedElement.computedStyles.color}</span>
+                                    </div>
+                                    <div className="style-row">
+                                        <span className="style-label">Background</span>
+                                        <span className="style-value">{selectedElement.computedStyles.backgroundColor}</span>
+                                    </div>
+                                    <div className="style-row">
+                                        <span className="style-label">Display</span>
+                                        <span className="style-value">{selectedElement.computedStyles.display}</span>
+                                    </div>
+                                    <div className="style-row">
+                                        <span className="style-label">Position</span>
+                                        <span className="style-value">{selectedElement.computedStyles.position}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* Stats */}
                         <div className="overview-stats">
                             <div className="stat">
                                 <span className="stat-value">{pageData?.colorCount ?? '—'}</span>
@@ -106,11 +172,13 @@ export function Popup() {
                             </div>
                         )}
 
-                        <p className="placeholder">
-                            {inspectMode
-                                ? 'Hover over elements on the page'
-                                : 'Click 🔍 to start inspecting'}
-                        </p>
+                        {!selectedElement && (
+                            <p className="placeholder">
+                                {inspectMode
+                                    ? 'Hover over elements on the page'
+                                    : 'Click 🔍 to start inspecting'}
+                            </p>
+                        )}
                     </div>
                 )}
 
