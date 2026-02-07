@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, lazy, Suspense } from 'react'
 import { sendToContentScript, clearContentScriptCache } from '../shared/messaging'
 import type { PageData, InspectedElement, ExtensionMessage, ColorPaletteData, TypographyData, AssetData } from '../shared/types'
 import { PropertiesPanel } from './components/PropertiesPanel'
@@ -9,6 +9,11 @@ import { useTheme } from './hooks/useTheme'
 import { usePreferences } from './hooks/usePreferences'
 import { SettingsPanel } from './components/SettingsPanel'
 import { Crosshair, GearSix, ArrowsClockwise } from '@phosphor-icons/react'
+
+
+const DevAgentation = import.meta.env.DEV
+    ? lazy(() => import('agentation').then(m => ({ default: m.Agentation })))
+    : null
 
 type TabType = 'overview' | 'colors' | 'typography' | 'assets' | 'settings'
 
@@ -272,6 +277,7 @@ export function Popup() {
                     />
                 )}
             </main>
+            {DevAgentation && <Suspense fallback={null}><DevAgentation /></Suspense>}
         </div>
     )
 }
