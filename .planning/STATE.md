@@ -7,8 +7,8 @@
 ## Current State
 
 **Milestone**: v1.0 (Full Clone)
-**Phase**: 8 - UI Polish & Advanced Features
-**Status**: ✅ Complete (All plans executed)
+**Phase**: 9 - Tech Debt Cleanup
+**Status**: ✅ Complete (Plan 09-01 executed)
 
 ---
 
@@ -24,6 +24,7 @@
 | 6. Asset Extraction | ✅ Complete | 2026-02-07 | 2026-02-07 |
 | 7. Accessibility Tools | ⏭ Skipped | — | — |
 | 8. UI Polish & Advanced | ✅ Complete | 2026-02-07 | 2026-02-07 |
+| 9. Tech Debt Cleanup | ✅ Complete | 2026-02-07 | 2026-02-07 |
 
 ---
 
@@ -335,6 +336,21 @@
 **Plan 03 COMPLETE.**
 
 **🎉 PHASE 8 COMPLETE. ALL PHASES COMPLETE. v1.0 MILESTONE DONE.**
+
+### 2026-02-07 — Phase 9, Plan 01: Tech Debt Cleanup
+
+- Removed overview-stats grid from `Popup.tsx` (UI-02 was dropped, hardcoded 0 counts)
+- Removed `.overview-stats`, `.stat`, `.stat-value`, `.stat-label` CSS rules from `popup.css`
+- Removed `computedStyles` field from `InspectedElement` type and `content.ts`
+- Removed `colorCount`, `fontCount`, `assetCount` from `PageData` type and `getPageData()`
+- Removed `darkMode` and `typographyUnit` from `UserPreferences` (duplicates dedicated functions / no UI)
+- Fixed `formatPx` no-op `.replace('0','0')` in `BoxModelDiagram.tsx`
+- Kept `pageData`, `loadPageData()`, `PageData` type — still used for page title/URL display
+- Build verified: 0 TS errors, 57 modules, 13 output files
+- 1 commit: `chore(09-01): remove dead code and fix tech debt items`
+- Net result: −74 lines of dead code
+
+**Phase 9 COMPLETE.**
 
 ---
 
