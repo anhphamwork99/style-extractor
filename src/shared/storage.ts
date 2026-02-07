@@ -12,7 +12,8 @@ const DEFAULT_PREFERENCES: UserPreferences = {
 
 export async function getPreferences(): Promise<UserPreferences> {
     const result = await chrome.storage.sync.get('preferences')
-    return { ...DEFAULT_PREFERENCES, ...result.preferences }
+    const stored = (result.preferences ?? {}) as Partial<UserPreferences>
+    return { ...DEFAULT_PREFERENCES, ...stored }
 }
 
 export async function setPreferences(prefs: Partial<UserPreferences>): Promise<void> {
@@ -24,7 +25,7 @@ export async function setPreferences(prefs: Partial<UserPreferences>): Promise<v
 
 export async function getInspectState(): Promise<boolean> {
     const result = await chrome.storage.local.get('inspectActive')
-    return result.inspectActive ?? false
+    return (result.inspectActive as boolean) ?? false
 }
 
 export async function setInspectState(active: boolean): Promise<void> {
