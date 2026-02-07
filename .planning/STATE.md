@@ -81,7 +81,17 @@
 - Build verified: 0 TS errors, dist complete
 - 5 commits: feat/fix/chore(01-05)
 
-**Phase 1 COMPLETE. Next Action**: Execute Phase 2 — Element Highlighting
+**Phase 1 COMPLETE. **Next Action**: `/gsd:execute-phase 2`
+
+### 2026-02-07 — Phase 2, Plan 02: Content Script Integration
+
+- Expanded `InspectedElement` with `computedStyles` and full `dimensions`
+- Rewrote `content.ts` with Highlighter integration
+- Added mouse event handlers (mouseover, mouseout, click) with capture phase
+- Added ESC key handler to exit inspect mode + notify popup
+- `extractElementData()` using getBoundingClientRect + getComputedStyle
+- Clean event listener management (bind on enable, remove on disable)
+- 2 commits: feat(02-02) — Element Highlighting
 
 ### 2026-02-07 — Phase 2 Planning
 
