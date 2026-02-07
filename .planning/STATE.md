@@ -8,7 +8,7 @@
 
 **Milestone**: v1.0 (Full Clone)
 **Phase**: 8 - UI Polish & Advanced Features
-**Status**: ⬜ Not started
+**Status**: 🔄 In progress (Plan 08-01 complete)
 
 ---
 
@@ -23,7 +23,7 @@
 | 5. Typography Discovery | ✅ Complete | 2026-02-07 | 2026-02-07 |
 | 6. Asset Extraction | ✅ Complete | 2026-02-07 | 2026-02-07 |
 | 7. Accessibility Tools | ⏭ Skipped | — | — |
-| 8. UI Polish & Advanced | ⬜ Not started | — | — |
+| 8. UI Polish & Advanced | 🔄 In progress | 2026-02-07 | — |
 
 ---
 
@@ -290,6 +290,20 @@
 
 **Phase 6 COMPLETE. All 2 plans executed (Wave 1: Plan 01, Wave 2: Plan 02)**
 **Next Action**: `/gsd:execute-phase 7`
+
+### 2026-02-07 — Phase 8, Plan 01: CSS Custom Properties Foundation
+
+- Transformed `popup.css` from hardcoded colors to CSS custom properties system
+- Added `:root` block with 55 CSS custom properties (dark theme defaults)
+- Added `[data-theme="light"]` override block with matching light theme values
+- Replaced ALL hardcoded hex and rgba color values across ~1334 lines
+  - 9 sections refactored: base, overview, element card, properties, box model, scrollbar, colors, typography, assets
+  - Only pure-black rgba shadows/overlays left as-is (universally dark)
+- Added 6 additional variables not in original plan: asset badge backgrounds, filter backgrounds, surface border
+- Build verified: 0 TS errors, 50 modules, all output files generated
+- 1 commit: `feat(08-01): extract CSS custom properties and define dark/light themes`
+
+**Plan 01 COMPLETE. Next Action**: Execute Plan 08-02
 
 ---
 
