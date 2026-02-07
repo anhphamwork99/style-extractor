@@ -169,3 +169,41 @@ export interface PageData {
     fontCount?: number
     assetCount?: number
 }
+
+// ═══════════════════════════════════════
+// Color Palette Types (Phase 4)
+// ═══════════════════════════════════════
+
+export type ColorUsageType = 'typography' | 'background' | 'border'
+
+export interface ExtractedColor {
+    /** Original value from getComputedStyle */
+    raw: string
+    /** Normalized hex value (#RRGGBB or #RRGGBBAA) */
+    hex: string
+    /** RGB representation */
+    rgb: { r: number; g: number; b: number; a: number }
+    /** HSL representation */
+    hsl: { h: number; s: number; l: number; a: number }
+    /** Usage types where this color appears */
+    usageTypes: ColorUsageType[]
+    /** Number of elements using this color */
+    count: number
+    /** Is this color transparent/none */
+    isTransparent: boolean
+}
+
+export interface ColorGroup {
+    type: ColorUsageType
+    label: string
+    colors: ExtractedColor[]
+}
+
+export interface ColorPaletteData {
+    /** All unique colors found */
+    colors: ExtractedColor[]
+    /** Colors grouped by usage type */
+    groups: ColorGroup[]
+    /** Total elements scanned */
+    totalElements: number
+}
