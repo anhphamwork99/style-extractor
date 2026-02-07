@@ -1,10 +1,10 @@
-# CSS-Builder
+# Style Extractor
 
-> Chrome Extension để inspect CSS properties từ websites - clone và cải thiện CSS Peeper
+> Chrome Extension để inspect CSS properties từ websites — designer-friendly alternative to DevTools
 
 ## What This Is
 
-CSS-builder là Chrome Extension giúp designers và developers inspect CSS properties từ bất kỳ website nào thông qua point-and-click interface. Clone từ CSS Peeper (500K+ users) với mục tiêu cải thiện UX và code quality.
+Style Extractor là Chrome Extension giúp designers và developers inspect CSS properties từ bất kỳ website nào thông qua point-and-click interface. Inspired by CSS Peeper (500K+ users), built from scratch với React 18 + TypeScript.
 
 ## Why It Exists
 
@@ -26,38 +26,44 @@ CSS-builder là Chrome Extension giúp designers và developers inspect CSS prop
 
 ## Core Value
 
-**"Inspect website styles in seconds"** - Một click để xem mọi CSS property của element.
+**"Inspect website styles in seconds"** — Một click để xem mọi CSS property của element.
 
-## Scope
+## Current State
 
-### In Scope (v1)
+**v1.0 shipped** — 2026-02-07
 
-**Core Features:**
-- Element Inspector với hover highlight
-- CSS Properties panel (layout, typography, background, border, effects)
-- Page-wide Color Palette extraction
-- Typography discovery và grouping
-- Asset extraction (images, SVGs, background images)
+- 32 source files, 4,295 LOC TypeScript/CSS
+- Chrome MV3 + React 18 + Vite + CRXJS
+- Side panel (default) + popup mode
+- Dark/Light theme with 55 CSS custom properties
 
-**Premium Features (clone):**
-- Contrast Checker (WCAG AA/AAA)
-- Semantic Color Grouping
-- Locate Typography Instances on page
-- Sidebar Mode for persistent inspection
-- CSS Variables detection
+## Requirements
 
-**Technical:**
-- Chrome Extension Manifest V3
-- React + TypeScript
-- Modern, clean UI
+### Validated
 
-### Out of Scope (v1)
+- ✓ Element Inspector with hover highlight — v1.0
+- ✓ CSS Properties panel (layout, typography, background, border, effects) — v1.0
+- ✓ Page-wide Color Palette extraction with semantic grouping — v1.0
+- ✓ Typography discovery with locate-on-page — v1.0
+- ✓ Asset extraction (images, SVGs, backgrounds) — v1.0
+- ✓ Side Panel mode — v1.0
+- ✓ Dark/Light theme toggle — v1.0
+- ✓ CSS Variables detection — v1.0
+- ✓ Settings panel (color format preference) — v1.0
 
-- Payment/subscription system
-- Cloud sync
-- Design tool integrations (Figma API)
-- Other browsers (Firefox, Safari)
-- Mobile support
+### Active
+
+- [ ] Contrast Checker (WCAG AA/AAA)
+- [ ] Accessible color alternatives
+- [ ] Export to design tools (Figma)
+- [ ] Cross-browser support (Firefox, Safari)
+
+### Out of Scope
+
+- Payment/subscription — build free first
+- Cloud sync — local-only
+- Mobile browser support — Desktop Chrome only
+- Real-time collaboration — Solo tool
 
 ## Tech Stack
 
@@ -65,52 +71,31 @@ CSS-builder là Chrome Extension giúp designers và developers inspect CSS prop
 |-------|------------|
 | Extension | Chrome Manifest V3 |
 | Frontend | React 18 + TypeScript |
-| Styling | CSS Modules hoặc TailwindCSS |
 | Build | Vite + CRXJS |
-| State | Zustand (lightweight) |
+| Styling | CSS Custom Properties |
+| Storage | Chrome Storage API |
 
 ## Key Decisions
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| React + TypeScript thay vì Vanilla JS | Maintainability, type safety, scalability | — Decided |
-| Clone 100% features trước | Validate full feature set trước khi optimize | — Decided |
-| Defer monetization | Build free first, decide business model later | — Decided |
-| Vite + CRXJS | Modern build tooling cho Chrome Extensions | — Pending validation |
+| React + TypeScript | Maintainability, type safety | ✓ Good |
+| Vite + CRXJS | Modern build tooling, HMR | ✓ Good |
+| Clone 100% features first | Validate full feature set | ✓ Good |
+| CSS Custom Properties for theme | 55 vars, simple theme swap | ✓ Good |
+| Side panel as default | Persistent inspection UX | ✓ Good |
+| Drop UI-02 overview stats | Hardcoded 0s, no value | ✓ Good |
+| Skip Phase 7 (Accessibility) | Not core to v1 | — Deferred |
 
 ## Reference
 
 **Source Analysis:**
-- `playground/css-peeper-teardown/TEARDOWN.md` - 5-layer product analysis
-- `playground/css-peeper-teardown/IMPLEMENTATION-SPEC.md` - Technical implementation blueprint
+- `playground/css-peeper-teardown/TEARDOWN.md` — 5-layer product analysis
+- `playground/css-peeper-teardown/IMPLEMENTATION-SPEC.md` — Technical blueprint
 
-**Original Product:**
-- CSS Peeper: https://csspeeper.com
-- Chrome Store: 500K+ users, 4.6★ rating
+**GitHub:** https://github.com/anhphamwork99/style-extractor
 
-## Requirements
-
-### Validated
-
-(None yet — ship to validate)
-
-### Active
-
-- [ ] Element Inspector với hover highlight
-- [ ] CSS Properties panel (layout, typography, background, border, effects)
-- [ ] Page-wide Color Palette extraction
-- [ ] Typography discovery và grouping
-- [ ] Asset extraction (images, SVGs, backgrounds)
-- [ ] Contrast Checker (WCAG)
-- [ ] Sidebar Mode
-- [ ] CSS Variables detection
-- [ ] Clean, modern popup UI
-
-### Out of Scope
-
-- Payment integration — defer until user base established
-- Cross-browser — Chrome first, others later
-- Cloud features — local-only v1
+**Original:** CSS Peeper — https://csspeeper.com (500K+ users, 4.6★)
 
 ---
-*Last updated: 2026-02-07 after initialization*
+*Last updated: 2026-02-07 after v1.0 milestone*
