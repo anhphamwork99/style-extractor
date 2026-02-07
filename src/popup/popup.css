@@ -1446,3 +1446,52 @@ body {
   opacity: 0.4;
   cursor: not-allowed;
 }
+
+/* ═══════════════════════════════════════════════════
+   Settings: Theme Section
+   ═══════════════════════════════════════════════════ */
+
+.settings-theme-options {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.settings-theme-btn {
+  flex: 1;
+  padding: 8px 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-muted);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.settings-theme-btn:hover {
+  background: var(--bg-surface-hover);
+  color: var(--text-secondary);
+}
+
+.settings-theme-btn.active {
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
+  color: var(--text-heading);
+}
+
+.settings-reset-btn {
+  display: block;
+  background: none;
+  border: none;
+  color: var(--accent-light);
+  font-size: 11px;
+  cursor: pointer;
+  padding: 4px 0;
+  opacity: 0.8;
+  transition: opacity 0.15s;
+}
+
+.settings-reset-btn:hover {
+  opacity: 1;
+}

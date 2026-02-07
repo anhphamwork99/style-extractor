@@ -1,29 +1,59 @@
 import { useState, useEffect } from 'react'
-import { getTheme, setTheme as persistTheme } from '../../shared/storage'
+import { getTheme, setTheme as persistTheme, type ThemePreference } from '../../shared/storage'
+
+type ResolvedTheme = 'dark' | 'light'
+
+function resolveTheme(pref: ThemePreference): ResolvedTheme {
+    if (pref === 'system') {
+        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    }
+    return pref
+}
 
 export function useTheme() {
-    const [theme, setThemeState] = useState<'dark' | 'light'>('dark')
-    const [isLoaded, setIsLoaded] = useState(false)
+    const [preference, setPreference] = useState<ThemePreference>('system')
+    const [resolvedTheme, setResolvedTheme] = useState<ResolvedTheme>(() => resolveTheme('system'))
 
-    // Load theme from storage on mount
+    // Load persisted preference on mount
     useEffect(() => {
-        getTheme().then((stored) => {
-            setThemeState(stored)
-            document.documentElement.setAttribute('data-theme', stored)
-            setIsLoaded(true)
+        getTheme().then((pref) => {
+            setPreference(pref)
+            const resolved = resolveTheme(pref)
+            setResolvedTheme(resolved)
+            applyTheme(resolved)
         })
     }, [])
 
-    // Apply theme to DOM when state changes
-    const setTheme = (newTheme: 'dark' | 'light') => {
-        setThemeState(newTheme)
-        document.documentElement.setAttribute('data-theme', newTheme)
-        persistTheme(newTheme)
+    // Apply theme to DOM
+    const applyTheme = (theme: ResolvedTheme) => {
+        document.documentElement.setAttribute('data-theme', theme)
     }
 
+    // Change the preference (from Settings panel)
+    const changeTheme = (pref: ThemePreference) => {
+        setPreference(pref)
+        const resolved = resolveTheme(pref)
+        setResolvedTheme(resolved)
+        applyTheme(resolved)
+        persistTheme(pref)
+    }
+
+    // Toggle between dark/light (legacy compat — cycles light → dark → light)
     const toggleTheme = () => {
-        setTheme(theme === 'dark' ? 'light' : 'dark')
+        const next: ResolvedTheme = resolvedTheme === 'dark' ? 'light' : 'dark'
+        changeTheme(next)
     }
 
-    return { theme, toggleTheme, isLoaded }
+    // Reset to system default
+    const resetToSystem = () => {
+        changeTheme('system')
+    }
+
+    return {
+        theme: resolvedTheme,
+        preference,
+        changeTheme,
+        toggleTheme,
+        resetToSystem,
+    }
 }

@@ -6,7 +6,6 @@ import { ColorPalette } from './components/ColorPalette'
 import { TypographyPanel } from './components/TypographyPanel'
 import { AssetsPanel } from './components/AssetsPanel'
 import { useTheme } from './hooks/useTheme'
-import { ThemeToggle } from './components/ThemeToggle'
 import { usePreferences } from './hooks/usePreferences'
 import { SettingsPanel } from './components/SettingsPanel'
 
@@ -16,7 +15,7 @@ export function Popup() {
     // Detect panel mode (set by sidepanel-main.tsx)
     const isPanelMode = document.documentElement.getAttribute('data-panel-mode') === 'side'
 
-    const { theme, toggleTheme } = useTheme()
+    const { theme: _theme, preference: themePreference, changeTheme, resetToSystem } = useTheme()
     const { preferences, updatePreference } = usePreferences()
     const [activeTab, setActiveTab] = useState<TabType>('overview')
     const [inspectMode, setInspectMode] = useState(false)
@@ -165,7 +164,6 @@ export function Popup() {
                     <span className="logo">Style Extractor</span>
                 </div>
                 <div className="header-actions">
-                    <ThemeToggle theme={theme} onToggle={toggleTheme} />
                     <button
                         className={`btn-icon ${inspectMode ? 'active' : ''}`}
                         onClick={handleInspectToggle}
@@ -237,6 +235,9 @@ export function Popup() {
                     <SettingsPanel
                         preferences={preferences}
                         onUpdate={updatePreference}
+                        themePreference={themePreference}
+                        onThemeChange={changeTheme}
+                        onThemeReset={resetToSystem}
                     />
                 )}
             </main>

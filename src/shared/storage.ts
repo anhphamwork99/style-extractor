@@ -28,13 +28,19 @@ export async function setInspectState(active: boolean): Promise<void> {
     await chrome.storage.local.set({ inspectActive: active })
 }
 
-// ── Theme (persisted in local storage per LOCKED decision) ──
+// ── Theme (3-state: system | light | dark) ──
 
-export async function getTheme(): Promise<'dark' | 'light'> {
+export type ThemePreference = 'system' | 'light' | 'dark'
+
+export async function getTheme(): Promise<ThemePreference> {
     const result = await chrome.storage.local.get('theme')
-    return (result.theme as 'dark' | 'light') ?? 'dark'
+    return (result.theme as ThemePreference) ?? 'system'
 }
 
-export async function setTheme(theme: 'dark' | 'light'): Promise<void> {
+export async function setTheme(theme: ThemePreference): Promise<void> {
     await chrome.storage.local.set({ theme })
+}
+
+export async function resetTheme(): Promise<void> {
+    await chrome.storage.local.remove('theme')
 }
