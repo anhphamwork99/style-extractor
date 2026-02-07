@@ -188,3 +188,77 @@ body {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* Selected element card */
+.selected-element {
+  background: #2d2d44;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 16px;
+  animation: fadeIn 0.2s ease;
+}
+
+.selected-element-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.element-tag {
+  color: #ff6b6b;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.element-id {
+  color: #feca57;
+  font-size: 12px;
+}
+
+.element-class {
+  color: #74b9ff;
+  font-size: 12px;
+}
+
+.element-dims {
+  color: #a0a0a0;
+  font-size: 11px;
+  margin-left: auto;
+}
+
+.selected-element-styles {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.style-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.style-row:last-child {
+  border-bottom: none;
+}
+
+.style-label {
+  color: #888;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.style-value {
+  color: #ddd;
+  font-size: 12px;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  max-width: 200px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
