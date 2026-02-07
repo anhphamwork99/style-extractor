@@ -539,3 +539,225 @@ body {
 .properties-panel {
   animation: fadeIn 0.2s ease;
 }
+
+/* ═══════════════════════════════════════════════════
+   Color Palette Styles (Phase 4)
+   ═══════════════════════════════════════════════════ */
+
+/* Palette Header */
+.palette-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+}
+
+.palette-total {
+  font-size: 12px;
+  color: #888;
+  font-weight: 500;
+}
+
+.palette-view-toggle {
+  display: flex;
+  gap: 2px;
+  background: #2d2d44;
+  border-radius: 6px;
+  padding: 2px;
+}
+
+.view-btn {
+  background: transparent;
+  border: none;
+  color: #666;
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: all 0.15s;
+}
+
+.view-btn.active {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.view-btn:hover {
+  color: #aaa;
+}
+
+/* Color Grid */
+.color-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: 8px;
+  padding: 0 4px;
+}
+
+.color-grid-all {
+  padding: 0 8px;
+}
+
+/* Color Swatch */
+.color-swatch-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.color-swatch {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+.color-swatch:hover {
+  transform: scale(1.08);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  z-index: 2;
+}
+
+.color-swatch.copied {
+  animation: swatchPulse 0.3s ease;
+}
+
+@keyframes swatchPulse {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(0.92);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+.swatch-label {
+  font-size: 9px;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-weight: 600;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 0.15s;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.color-swatch:hover .swatch-label,
+.color-swatch.copied .swatch-label {
+  opacity: 1;
+}
+
+.swatch-meta {
+  margin-top: 4px;
+  text-align: center;
+}
+
+.swatch-count {
+  font-size: 10px;
+  color: #666;
+}
+
+/* Format Picker */
+.color-format-picker {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #2d2d44;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 4px;
+  z-index: 100;
+  min-width: 180px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  animation: fadeIn 0.15s ease;
+}
+
+.format-option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 6px 10px;
+  background: transparent;
+  border: none;
+  color: #ddd;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background 0.1s;
+  font-size: 11px;
+}
+
+.format-option:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.format-name {
+  font-weight: 600;
+  color: #888;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  min-width: 30px;
+}
+
+.format-value {
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 11px;
+  color: #bbb;
+}
+
+/* Color Group */
+.color-group {
+  margin-bottom: 12px;
+}
+
+.color-group-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  margin-bottom: 8px;
+}
+
+.color-group-icon {
+  font-size: 14px;
+}
+
+.color-group-title {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #888;
+  flex: 1;
+}
+
+.color-group-count {
+  font-size: 10px;
+  color: #666;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 1px 6px;
+  border-radius: 10px;
+}
+
+/* Loading state */
+.loading-spinner {
+  text-align: center;
+  padding: 40px 0;
+  color: #888;
+  font-size: 12px;
+}
