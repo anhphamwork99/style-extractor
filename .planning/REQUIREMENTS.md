@@ -58,10 +58,10 @@
 
 ### Technical (TECH)
 
-- [ ] **TECH-01**: Chrome Manifest V3 setup
-- [ ] **TECH-02**: Content script injection
-- [ ] **TECH-03**: Message passing (popup ↔ background ↔ content)
-- [ ] **TECH-04**: Chrome storage for preferences
+- [x] **TECH-01**: Chrome Manifest V3 setup ✅
+- [x] **TECH-02**: Content script injection ✅
+- [x] **TECH-03**: Message passing (popup ↔ background ↔ content) ✅
+- [x] **TECH-04**: Chrome storage for preferences ✅
 
 ---
 
@@ -87,7 +87,7 @@
 
 | REQ | Phase | Status |
 |-----|-------|--------|
-| TECH-01, TECH-02, TECH-03, TECH-04 | Phase 1 | — |
+| TECH-01, TECH-02, TECH-03, TECH-04 | Phase 1 | ✅ Done |
 | INS-01, INS-02, INS-07 | Phase 2 | — |
 | INS-03, INS-04, INS-05, INS-06 | Phase 3 | — |
 | COL-01, COL-02, COL-03, COL-04, COL-05, COL-06 | Phase 4 | — |
