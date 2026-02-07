@@ -19,7 +19,118 @@ export interface ExtensionResponse<T = unknown> {
     error?: string
 }
 
-// Element inspection types — expanded for Phase 2
+// CSS Property sections for the properties panel
+export interface LayoutProperties {
+    display: string
+    position: string
+    top: string
+    right: string
+    bottom: string
+    left: string
+    width: string
+    height: string
+    minWidth: string
+    maxWidth: string
+    minHeight: string
+    maxHeight: string
+    overflow: string
+    overflowX: string
+    overflowY: string
+    float: string
+    clear: string
+    zIndex: string
+    // Flexbox
+    flexDirection: string
+    flexWrap: string
+    justifyContent: string
+    alignItems: string
+    alignSelf: string
+    flex: string
+    gap: string
+    // Grid
+    gridTemplateColumns: string
+    gridTemplateRows: string
+}
+
+export interface BoxModelProperties {
+    marginTop: string
+    marginRight: string
+    marginBottom: string
+    marginLeft: string
+    paddingTop: string
+    paddingRight: string
+    paddingBottom: string
+    paddingLeft: string
+    boxSizing: string
+}
+
+export interface TypographyProperties {
+    fontFamily: string
+    fontSize: string
+    fontWeight: string
+    fontStyle: string
+    lineHeight: string
+    letterSpacing: string
+    textAlign: string
+    textDecoration: string
+    textTransform: string
+    color: string
+    wordSpacing: string
+    whiteSpace: string
+}
+
+export interface BackgroundProperties {
+    backgroundColor: string
+    backgroundImage: string
+    backgroundSize: string
+    backgroundPosition: string
+    backgroundRepeat: string
+    backgroundClip: string
+}
+
+export interface BorderProperties {
+    borderTopWidth: string
+    borderRightWidth: string
+    borderBottomWidth: string
+    borderLeftWidth: string
+    borderTopStyle: string
+    borderRightStyle: string
+    borderBottomStyle: string
+    borderLeftStyle: string
+    borderTopColor: string
+    borderRightColor: string
+    borderBottomColor: string
+    borderLeftColor: string
+    borderTopLeftRadius: string
+    borderTopRightRadius: string
+    borderBottomRightRadius: string
+    borderBottomLeftRadius: string
+    outline: string
+    outlineOffset: string
+}
+
+export interface EffectsProperties {
+    opacity: string
+    boxShadow: string
+    textShadow: string
+    transform: string
+    transformOrigin: string
+    transition: string
+    filter: string
+    backdropFilter: string
+    mixBlendMode: string
+    cursor: string
+    pointerEvents: string
+    visibility: string
+}
+
+export interface CSSVariable {
+    name: string
+    value: string
+    resolved: string  // the computed value
+}
+
+// Element inspection types — expanded for Phase 3
 export interface InspectedElement {
     tagName: string
     id: string | null
@@ -30,6 +141,15 @@ export interface InspectedElement {
         top: number
         left: number
     }
+    // Phase 3: Organized property sections
+    layout: LayoutProperties
+    boxModel: BoxModelProperties
+    typography: TypographyProperties
+    background: BackgroundProperties
+    border: BorderProperties
+    effects: EffectsProperties
+    cssVariables: CSSVariable[]
+    // Keep for backward compat until popup is updated
     computedStyles: {
         fontFamily: string
         fontSize: string
@@ -39,7 +159,6 @@ export interface InspectedElement {
         display: string
         position: string
     }
-    // Full properties expanded in Phase 3
 }
 
 // Page data types
