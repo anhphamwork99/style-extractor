@@ -158,12 +158,12 @@
 
 **Success Criteria**:
 - [ ] Tab navigation smooth và styled
-- [ ] Overview shows stats at a glance
-- [ ] Sidebar mode: side panel API hoặc inpage sidebar
-- [ ] Dark/Light theme with toggle
-- [ ] Settings: color format, units, preferences saved
+- [ ] ~~Overview shows stats at a glance~~ (dropped)
+- [ ] Side panel mode (default) + popup option
+- [ ] Dark/Light theme with toggle (color swap only)
+- [ ] Settings: color format preference (hex/rgb/hsl), saved to storage
 
-**Approach**: Final styling pass, theme system, Chrome side panel API
+**Approach**: CSS variables for theming, Chrome Side Panel API, chrome.storage settings
 
 ---
 

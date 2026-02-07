@@ -51,7 +51,7 @@
 ### UI/UX (UI)
 
 - [ ] **UI-01**: Popup với tabs: Overview, Colors, Typography, Assets
-- [ ] **UI-02**: Overview stats (color count, font count, asset count)
+- [ ] ~~**UI-02**: Overview stats (color count, font count, asset count)~~ (dropped)
 - [ ] **UI-03**: Sidebar mode for persistent inspection
 - [ ] **UI-04**: Dark/Light theme toggle
 - [ ] **UI-05**: Settings panel (color format preference, units)
