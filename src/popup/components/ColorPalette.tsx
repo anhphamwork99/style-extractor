@@ -6,7 +6,11 @@ import { ColorSwatch } from './ColorSwatch'
 
 type ViewMode = 'grouped' | 'all'
 
-export function ColorPalette() {
+interface ColorPaletteProps {
+    colorFormat?: 'hex' | 'rgb' | 'hsl'
+}
+
+export function ColorPalette({ colorFormat = 'hex' }: ColorPaletteProps) {
     const [data, setData] = useState<ColorPaletteData | null>(null)
     const [loading, setLoading] = useState(true)
     const [viewMode, setViewMode] = useState<ViewMode>('grouped')
@@ -72,7 +76,7 @@ export function ColorPalette() {
             {viewMode === 'grouped' && (
                 <div className="palette-groups">
                     {data.groups.map((group) => (
-                        <ColorGroupPanel key={group.type} group={group} />
+                        <ColorGroupPanel key={group.type} group={group} colorFormat={colorFormat} />
                     ))}
                 </div>
             )}
@@ -81,7 +85,7 @@ export function ColorPalette() {
             {viewMode === 'all' && (
                 <div className="color-grid color-grid-all">
                     {data.colors.map((color) => (
-                        <ColorSwatch key={color.hex} color={color} />
+                        <ColorSwatch key={color.hex} color={color} colorFormat={colorFormat} />
                     ))}
                 </div>
             )}

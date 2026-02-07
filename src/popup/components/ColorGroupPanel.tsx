@@ -3,6 +3,7 @@ import { ColorSwatch } from './ColorSwatch'
 
 interface ColorGroupPanelProps {
     group: ColorGroup
+    colorFormat?: 'hex' | 'rgb' | 'hsl'
 }
 
 const ICONS: Record<string, string> = {
@@ -11,7 +12,7 @@ const ICONS: Record<string, string> = {
     border: '🔲',
 }
 
-export function ColorGroupPanel({ group }: ColorGroupPanelProps) {
+export function ColorGroupPanel({ group, colorFormat = 'hex' }: ColorGroupPanelProps) {
     return (
         <div className="color-group">
             <div className="color-group-header">
@@ -21,7 +22,7 @@ export function ColorGroupPanel({ group }: ColorGroupPanelProps) {
             </div>
             <div className="color-grid">
                 {group.colors.map((color) => (
-                    <ColorSwatch key={color.hex} color={color} />
+                    <ColorSwatch key={color.hex} color={color} colorFormat={colorFormat} />
                 ))}
             </div>
         </div>

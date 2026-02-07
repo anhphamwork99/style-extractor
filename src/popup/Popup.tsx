@@ -7,14 +7,17 @@ import { TypographyPanel } from './components/TypographyPanel'
 import { AssetsPanel } from './components/AssetsPanel'
 import { useTheme } from './hooks/useTheme'
 import { ThemeToggle } from './components/ThemeToggle'
+import { usePreferences } from './hooks/usePreferences'
+import { SettingsPanel } from './components/SettingsPanel'
 
-type TabType = 'overview' | 'colors' | 'typography' | 'assets'
+type TabType = 'overview' | 'colors' | 'typography' | 'assets' | 'settings'
 
 export function Popup() {
     // Detect panel mode (set by sidepanel-main.tsx)
     const isPanelMode = document.documentElement.getAttribute('data-panel-mode') === 'side'
 
     const { theme, toggleTheme } = useTheme()
+    const { preferences, updatePreference } = usePreferences()
     const [activeTab, setActiveTab] = useState<TabType>('overview')
     const [inspectMode, setInspectMode] = useState(false)
     const [pageData, setPageData] = useState<PageData | null>(null)
@@ -26,6 +29,7 @@ export function Popup() {
         { id: 'colors', label: 'Colors' },
         { id: 'typography', label: 'Typography' },
         { id: 'assets', label: 'Assets' },
+        { id: 'settings', label: '⚙️' },
     ]
 
     // Load page data on mount
@@ -156,11 +160,18 @@ export function Popup() {
                     </div>
                 )}
 
-                {activeTab === 'colors' && <ColorPalette />}
+                {activeTab === 'colors' && <ColorPalette colorFormat={preferences.colorFormat} />}
 
                 {activeTab === 'typography' && <TypographyPanel />}
 
                 {activeTab === 'assets' && <AssetsPanel />}
+
+                {activeTab === 'settings' && (
+                    <SettingsPanel
+                        preferences={preferences}
+                        onUpdate={updatePreference}
+                    />
+                )}
             </main>
         </div>
     )

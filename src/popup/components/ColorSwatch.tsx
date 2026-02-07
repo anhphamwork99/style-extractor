@@ -6,9 +6,10 @@ type ColorFormat = 'hex' | 'rgb' | 'hsl'
 
 interface ColorSwatchProps {
     color: ExtractedColor
+    colorFormat?: 'hex' | 'rgb' | 'hsl'
 }
 
-export function ColorSwatch({ color }: ColorSwatchProps) {
+export function ColorSwatch({ color, colorFormat = 'hex' }: ColorSwatchProps) {
     const [copied, setCopied] = useState(false)
     const [showFormats, setShowFormats] = useState(false)
     const formatRef = useRef<HTMLDivElement>(null)
@@ -58,7 +59,7 @@ export function ColorSwatch({ color }: ColorSwatchProps) {
     }
 
     const handleClick = () => {
-        handleCopy('hex')
+        handleCopy(colorFormat)
     }
 
     const handleContextMenu = (e: React.MouseEvent) => {
@@ -76,7 +77,7 @@ export function ColorSwatch({ color }: ColorSwatchProps) {
                 title={`${color.hex} • ${color.count} uses • Right-click for formats`}
             >
                 <span className="swatch-label" style={{ color: textColor }}>
-                    {copied ? '✓' : color.hex}
+                    {copied ? '✓' : getFormattedValue(colorFormat)}
                 </span>
             </div>
 
