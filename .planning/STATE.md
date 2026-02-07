@@ -162,6 +162,26 @@
 **Phase 3 COMPLETE. All 3 plans executed (Wave 1: Plan 01+02, Wave 2: Plan 03)**
 **Next Action**: `/gsd:execute-phase 4`
 
+### 2026-02-07 — Phase 4, Plan 01: Color Extraction Engine
+
+- Added color palette types to `src/shared/types.ts`:
+  - `ColorUsageType` ('typography' | 'background' | 'border')
+  - `ExtractedColor` (raw, hex, rgb, hsl, usageTypes, count, isTransparent)
+  - `ColorGroup` (type, label, colors)
+  - `ColorPaletteData` (colors, groups, totalElements)
+- Created `src/shared/color-utils.ts` — pure utility functions:
+  - `parseColor()` — handles rgb(), rgba(), hex (#RGB, #RRGGBB, #RRGGBBAA)
+  - `rgbaToHex()`, `rgbaToHsl()`, `formatRgb()`, `formatHsl()` — format conversion
+  - `isTransparent()`, `isSameColor()`, `colorDistance()`, `isLightColor()` — comparison
+- Created `src/content/color-extractor.ts` — `ColorExtractor` class:
+  - Scans all DOM elements via `document.querySelectorAll('*')`
+  - Extracts color, backgroundColor, borderTopColor/Right/Bottom/Left
+  - Deduplicates by hex value, filters transparent, sorts by frequency
+  - Groups into Typography, Backgrounds, Borders
+- Wired into `content.ts` — `EXTRACT_COLORS` returns real `ColorPaletteData`
+- TypeScript: 0 errors
+- 4 commits: `feat(04-01)` for each task
+
 ---
 
 ## Key Decisions Log
