@@ -1,19 +1,27 @@
 import type { ExtensionMessage } from '../shared/types'
 
-// Listen for messages from popup
-chrome.runtime.onMessage.addListener((message: ExtensionMessage, _sender, sendResponse) => {
-    handleMessage(message).then(sendResponse)
+// Listen for messages from popup AND content script
+chrome.runtime.onMessage.addListener((message: ExtensionMessage, sender, sendResponse) => {
+    handleMessage(message, sender).then(sendResponse)
     return true // Keep channel open for async response
 })
 
 async function handleMessage(
-    message: ExtensionMessage
+    message: ExtensionMessage,
+    sender: chrome.runtime.MessageSender
 ) {
     const { action, data } = message
 
     switch (action) {
         case 'TOGGLE_INSPECT': {
-            // Forward to content script
+            // If from content script (has sender.tab), it's an ESC notification
+            // If from popup (no sender.tab), forward to content script
+            if (sender.tab?.id) {
+                // From content script → just acknowledge (popup listens via onMessage)
+                return { success: true }
+            }
+
+            // From popup → forward to content script
             const [tab] = await chrome.tabs.query({ active: true, currentWindow: true })
             if (tab?.id) {
                 const response = await chrome.tabs.sendMessage(tab.id, message)
@@ -32,8 +40,8 @@ async function handleMessage(
         }
 
         case 'ELEMENT_SELECTED': {
-            // Relay from content script to popup (if popup is open)
-            // This happens when user clicks element in inspect mode
+            // From content script — store or relay to popup
+            // Popup listens for this via chrome.runtime.onMessage
             console.log('[Background] Element selected:', data)
             return { success: true }
         }
