@@ -169,20 +169,40 @@
 
 ---
 
+## Phase 9: Tech Debt Cleanup
+
+**Goal**: Close 6 minor tech debt items from v1.0 milestone audit
+
+**Gap Closure**: From `.planning/v1.0-MILESTONE-AUDIT.md`
+
+**Success Criteria**:
+- [ ] `getPageData()` removed or returns real counts
+- [ ] Unused `computedStyles` field removed from InspectedElement
+- [ ] `UserPreferences.darkMode` removed (use dedicated getTheme/setTheme)
+- [ ] `BoxModelDiagram.formatPx` no-op replace fixed
+- [ ] Overview stats grid removed or hidden (UI-02 dropped)
+- [ ] `typographyUnit` field cleaned up from UserPreferences
+- [ ] Build passes with 0 errors
+
+**Approach**: Single cleanup plan, all items in one pass
+
+---
+
 ## Summary
 
 | Phase | Description | Requirements | Est. Plans |
 |-------|-------------|--------------|------------|
-| 1 | Project Setup | TECH-01..04 | 3-4 |
-| 2 | Element Highlighting | INS-01, 02, 07 | 2-3 |
-| 3 | CSS Properties Panel | INS-03..06 | 4-5 |
-| 4 | Color Palette | COL-01..06 | 3-4 |
-| 5 | Typography Discovery | TYP-01..05 | 3-4 |
-| 6 | Asset Extraction | AST-01..06 | 3-4 |
-| 7 | Accessibility Tools | ACC-01..03 | 2-3 |
-| 8 | UI Polish & Advanced | UI-01..05 | 3-4 |
+| 1 | Project Setup | TECH-01..04 | 5 |
+| 2 | Element Highlighting | INS-01, 02, 07 | 3 |
+| 3 | CSS Properties Panel | INS-03..06 | 3 |
+| 4 | Color Palette | COL-01..06 | 2 |
+| 5 | Typography Discovery | TYP-01..05 | 2 |
+| 6 | Asset Extraction | AST-01..06 | 2 |
+| 7 | Accessibility Tools | ACC-01..03 | ⏭ Skipped |
+| 8 | UI Polish & Advanced | UI-01..05 | 3 |
+| 9 | Tech Debt Cleanup | Gap closure | 1 |
 
-**Total**: 8 phases, ~25-30 plans
+**Total**: 9 phases (1 skipped), 21 plans executed + 1 pending
 
 ---
 
@@ -192,4 +212,4 @@
 - Implementation Spec: `playground/css-peeper-teardown/IMPLEMENTATION-SPEC.md`
 
 ---
-*Last updated: 2026-02-07 10:22*
+*Last updated: 2026-02-07*
