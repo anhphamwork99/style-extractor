@@ -4,6 +4,7 @@ import type { PageData, InspectedElement, ExtensionMessage } from '../shared/typ
 import { PropertiesPanel } from './components/PropertiesPanel'
 import { ColorPalette } from './components/ColorPalette'
 import { TypographyPanel } from './components/TypographyPanel'
+import { AssetsPanel } from './components/AssetsPanel'
 
 type TabType = 'overview' | 'colors' | 'typography' | 'assets'
 
@@ -152,11 +153,7 @@ export function Popup() {
 
                 {activeTab === 'typography' && <TypographyPanel />}
 
-                {activeTab === 'assets' && (
-                    <div className="panel">
-                        <p className="placeholder">Assets will appear here</p>
-                    </div>
-                )}
+                {activeTab === 'assets' && <AssetsPanel />}
             </main>
         </div>
     )
