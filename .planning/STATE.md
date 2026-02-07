@@ -8,7 +8,7 @@
 
 **Milestone**: v1.0 (Full Clone)
 **Phase**: 6 - Asset Extraction
-**Status**: 📋 Planned (2 plans ready for execution)
+**Status**: 🔄 In Progress (Plan 01 complete, Plan 02 pending)
 
 ---
 
@@ -252,6 +252,23 @@
 
 **Phase 5 COMPLETE. All 2 plans executed (Wave 1: Plan 01, Wave 2: Plan 02)**
 **Next Action**: `/gsd:execute-phase 6`
+
+### 2026-02-07 — Phase 6, Plan 01: Asset Extraction Engine
+
+- Added asset extraction types to `src/shared/types.ts`:
+  - `AssetType` ('image' | 'svg' | 'background')
+  - `ExtractedAsset` (type, url, fileName, width, height, element, mimeType)
+  - `AssetData` (assets, counts breakdown, totalScanned)
+- Created `src/content/asset-extractor.ts` — `AssetExtractor` class:
+  - `extractImages()` — scans `<img>` elements, skips tracking pixels and GIF placeholders
+  - `extractSvgs()` — serializes inline `<svg>` to data URIs, fingerprint deduplication
+  - `extractBackgrounds()` — parses `url()` from computed backgroundImage
+  - `deriveFileName()`, `guessMimeType()`, `guessExtension()` — utility methods
+- Wired into `content.ts` — `EXTRACT_ASSETS` returns real `AssetData`
+- TypeScript: 0 errors, Build: 48 modules, 10 output files
+- 3 commits: `feat(06-01)` for each task
+
+**Plan 01 COMPLETE. Next Action**: Execute Plan 02 — Asset Panel UI
 
 ---
 
