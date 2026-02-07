@@ -11,6 +11,10 @@ export default defineManifest({
         default_title: 'CSS Builder',
     },
 
+    side_panel: {
+        default_path: 'src/popup/sidepanel.html',
+    },
+
     background: {
         service_worker: 'src/background/service-worker.ts',
         type: 'module',
@@ -25,7 +29,7 @@ export default defineManifest({
         },
     ],
 
-    permissions: ['activeTab', 'storage'],
+    permissions: ['activeTab', 'storage', 'sidePanel'],
 
     host_permissions: ['<all_urls>'],
 })
