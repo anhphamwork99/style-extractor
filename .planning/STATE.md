@@ -8,7 +8,7 @@
 
 **Milestone**: v1.0 (Full Clone)
 **Phase**: 8 - UI Polish & Advanced Features
-**Status**: 🔄 In progress (Plan 08-01, 08-02 complete)
+**Status**: ✅ Complete (All plans executed)
 
 ---
 
@@ -23,7 +23,7 @@
 | 5. Typography Discovery | ✅ Complete | 2026-02-07 | 2026-02-07 |
 | 6. Asset Extraction | ✅ Complete | 2026-02-07 | 2026-02-07 |
 | 7. Accessibility Tools | ⏭ Skipped | — | — |
-| 8. UI Polish & Advanced | 🔄 In progress | 2026-02-07 | — |
+| 8. UI Polish & Advanced | ✅ Complete | 2026-02-07 | 2026-02-07 |
 
 ---
 
@@ -318,6 +318,23 @@
 - 2 commits: `feat(08-02)` for each task
 
 **Plan 02 COMPLETE. Next Action**: Execute Plan 08-03
+
+### 2026-02-07 — Phase 8, Plan 03: Theme Toggle & Settings Panel
+
+- Added `getTheme()`/`setTheme()` to `storage.ts` using `chrome.storage.local` (LOCKED decision)
+- Created `src/popup/hooks/useTheme.ts` — manages theme state + `data-theme` DOM attribute + persistence
+- Created `src/popup/components/ThemeToggle.tsx` — ☀️/🌙 toggle button in header
+- Created `src/popup/hooks/usePreferences.ts` — wraps existing sync-based preferences
+- Created `src/popup/components/SettingsPanel.tsx` — color format selector (HEX/RGB/HSL)
+- Updated `Popup.tsx` — added ⚙️ settings tab, wired theme toggle and preferences
+- Updated `ColorPalette.tsx` → `ColorGroupPanel.tsx` → `ColorSwatch.tsx` — full `colorFormat` propagation chain
+- Added 86 lines of CSS: theme toggle animation + settings panel styles
+- Build verified: 0 TS errors, 52+ modules, 13 output files
+- 2 commits: `feat(08-03)` for theme toggle and settings panel
+
+**Plan 03 COMPLETE.**
+
+**🎉 PHASE 8 COMPLETE. ALL PHASES COMPLETE. v1.0 MILESTONE DONE.**
 
 ---
 
