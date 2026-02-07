@@ -1,9 +1,11 @@
 import type { CSSVariable, ExtensionMessage, InspectedElement, PageData } from '../shared/types'
 import { Highlighter } from './highlighter'
+import { ColorExtractor } from './color-extractor'
 
 class CSSBuilderContent {
     private isActive = false
     private highlighter: Highlighter
+    private colorExtractor: ColorExtractor
 
     // Bound event handlers (for proper removeEventListener)
     private boundMouseOver: (e: MouseEvent) => void
@@ -13,6 +15,7 @@ class CSSBuilderContent {
 
     constructor() {
         this.highlighter = new Highlighter()
+        this.colorExtractor = new ColorExtractor()
 
         // Bind event handlers
         this.boundMouseOver = this.onMouseOver.bind(this)
@@ -44,7 +47,7 @@ class CSSBuilderContent {
                 return this.getPageData()
 
             case 'EXTRACT_COLORS':
-                return { colors: [] }
+                return { success: true, data: this.colorExtractor.extract() }
 
             case 'EXTRACT_TYPOGRAPHY':
                 return { typography: [] }
