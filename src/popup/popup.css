@@ -1425,8 +1425,8 @@ body {
 .paused-overlay {
   position: absolute;
   inset: 0;
-  background: var(--bg-overlay);
-  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1436,20 +1436,46 @@ body {
 
 .paused-content {
   text-align: center;
-  padding: 24px;
+  padding: 32px 24px;
 }
 
 .paused-title {
   font-size: 16px;
   font-weight: 600;
-  color: var(--text-heading);
-  margin-bottom: 8px;
+  color: #ffffff;
+  margin-bottom: 6px;
 }
 
 .paused-message {
   font-size: 13px;
-  color: var(--text-muted);
+  color: rgba(255, 255, 255, 0.6);
   line-height: 1.4;
+  margin-bottom: 20px;
+}
+
+.btn-rescan {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  color: #ffffff;
+  background: var(--accent-primary);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.btn-rescan:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.btn-rescan:active {
+  transform: translateY(0);
 }
 
 .btn-icon:disabled {

@@ -8,7 +8,7 @@ import { AssetsPanel } from './components/AssetsPanel'
 import { useTheme } from './hooks/useTheme'
 import { usePreferences } from './hooks/usePreferences'
 import { SettingsPanel } from './components/SettingsPanel'
-import { MagnifyingGlass, GearSix } from '@phosphor-icons/react'
+import { MagnifyingGlass, GearSix, ArrowsClockwise } from '@phosphor-icons/react'
 
 type TabType = 'overview' | 'colors' | 'typography' | 'assets' | 'settings'
 
@@ -102,7 +102,6 @@ export function Popup() {
                     }
                 } else if (tabId === originalTabId) {
                     setIsPaused(false)
-                    // Do NOT auto-restore inspect mode (per CONTEXT decision)
                 }
             }
         }
@@ -134,6 +133,30 @@ export function Popup() {
         }
     }
 
+    const handleRescan = async () => {
+        // Reset all data for new tab
+        setPageData(null)
+        setColorData(null)
+        setTypographyData(null)
+        setAssetData(null)
+        setSelectedElement(null)
+        setInspectMode(false)
+        setError(null)
+        setIsPaused(false)
+
+        // Update original tab to current active tab
+        const [tab] = await chrome.tabs.query({ active: true, currentWindow: true })
+        if (tab?.id) {
+            setOriginalTabId(tab.id)
+        }
+
+        // Re-scan on new tab
+        await Promise.all([
+            loadPageData(),
+            scanAllData(),
+        ])
+    }
+
     const handleInspectToggle = async () => {
         const response = await sendToContentScript<{ isActive: boolean }>({
             action: 'TOGGLE_INSPECT'
@@ -154,8 +177,12 @@ export function Popup() {
             {isPaused && (
                 <div className="paused-overlay">
                     <div className="paused-content">
-                        <p className="paused-title">Paused</p>
-                        <p className="paused-message">Switch to the original tab to continue inspecting</p>
+                        <p className="paused-title">Tab Changed</p>
+                        <p className="paused-message">You've switched to a different tab</p>
+                        <button className="btn-rescan" onClick={handleRescan}>
+                            <ArrowsClockwise size={16} />
+                            Scan Style
+                        </button>
                     </div>
                 </div>
             )}
